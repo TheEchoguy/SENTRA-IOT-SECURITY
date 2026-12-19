@@ -23,7 +23,7 @@ jobs:
         run: python -m pytest edge/tests -v
 
   backend-tests:
-    name: Backend (node --test, Node 20)
+    name: Backend (node --test, Node 22)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Install backend dependencies
@@ -41,7 +41,7 @@ jobs:
         run: npm test
 
   dashboard-tests:
-    name: Dashboard (vitest + build, Node 20)
+    name: Dashboard (vitest + build, Node 22)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: dashboard/package-lock.json
       - name: Install dashboard dependencies
@@ -70,7 +70,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Verify test_vectors.json reproducibility & Python crypto
         run: |
           python -m pip install --upgrade pip

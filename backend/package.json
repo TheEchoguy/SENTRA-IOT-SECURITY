@@ -1,10 +1,10 @@
 {
   "name": "sentra-backend",
   "version": "0.1.0",
-  "description": "SENTRA blind-relay backend (Node.js 20 ESM, Express, Socket.io, SQLite)",
+  "description": "SENTRA blind-relay backend (Node.js 22 ESM, Express, Socket.io, SQLite)",
   "type": "module",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "start": "node src/server.js",

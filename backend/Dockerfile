@@ -1,11 +1,11 @@
-FROM node:20-alpine AS dash-build
+FROM node:22-alpine AS dash-build
 WORKDIR /app/dashboard
 COPY dashboard/package*.json ./
 RUN npm install
 COPY dashboard/ ./
 RUN npm run build
 
-FROM node:20-alpine
+FROM node:22-alpine
 WORKDIR /app/backend
 COPY backend/package*.json ./
 RUN npm install --omit=dev
