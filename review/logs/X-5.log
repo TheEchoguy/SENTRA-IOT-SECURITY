@@ -1,0 +1,5 @@
+COMMAND: X-5
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:55Z
+============================================================
+{"nonce": "da0c2ace442378b7c5e6efb7a2c45fb0", "cmd": "REBOOT", "accepted": false, "reason": "not_allowed"}

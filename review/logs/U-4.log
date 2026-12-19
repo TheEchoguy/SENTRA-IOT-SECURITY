@@ -1,0 +1,7 @@
+COMMAND: 3x repeatability across edge/backend/dashboard
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:32Z
+============================================================
+Run 1: edge(rc=0) 50 passed in 23.56s | back(rc=0) ℹ pass 17; ℹ fail 0 | dash(rc=0) [2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+Run 2: edge(rc=0) 50 passed in 23.03s | back(rc=0) ℹ pass 17; ℹ fail 0 | dash(rc=0) [2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+Run 3: edge(rc=0) 50 passed in 24.24s | back(rc=0) ℹ pass 17; ℹ fail 0 | dash(rc=0) [2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m

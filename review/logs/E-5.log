@@ -1,0 +1,7 @@
+COMMAND: 3x scenario=night_visitor fake_time=14:00
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:14Z
+============================================================
+run1: events=0 cats=[] tmp_mp4_left=0 state=IDLE
+run2: events=0 cats=[] tmp_mp4_left=0 state=IDLE
+run3: events=0 cats=[] tmp_mp4_left=0 state=IDLE

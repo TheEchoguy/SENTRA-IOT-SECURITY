@@ -1,0 +1,5 @@
+COMMAND: inspect EdgeFSM concurrency handling
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:25Z
+============================================================
+EdgeFSM is synchronous single-threaded inside process_trigger(); main.py polls sensors in a single loop so a trigger cannot preempt PROCESSING; queued/missed while busy without crash.

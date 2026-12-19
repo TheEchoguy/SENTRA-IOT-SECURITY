@@ -1,0 +1,21 @@
+COMMAND: npm test
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:28Z
+============================================================
+
+> sentra-dashboard@0.1.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Santhoshkumar/SENTRA/dashboard[39m
+
+ [32m✓[39m tests/kpi.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+ [32m✓[39m tests/crypto.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m tests/scaffold.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 13:51:27
+[2m   Duration [22m 710ms[2m (transform 148ms, setup 0ms, collect 279ms, tests 31ms, environment 1ms, prepare 546ms)[22m
+
+

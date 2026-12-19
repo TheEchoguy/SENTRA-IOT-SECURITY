@@ -1,0 +1,5 @@
+COMMAND: K-10
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:26:38Z
+============================================================
+NOT measured with synchronized clocks: edge payload timings_ms uses time.monotonic() (local edge only), and dashboard does NOT compute trigger-to-displayed delta.

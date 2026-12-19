@@ -1,0 +1,5 @@
+COMMAND: reload persistence check
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:25:02Z
+============================================================
+restores_key_on_reload=True

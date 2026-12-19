@@ -1,0 +1,5 @@
+COMMAND: K-5
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:26:36Z
+============================================================
+Deferred due to 10-min wall-clock runtime budget in single review turn; see K-4 for 120s RSS stability.

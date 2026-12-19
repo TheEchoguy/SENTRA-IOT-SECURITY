@@ -1,0 +1,43 @@
+COMMAND: K-8
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:26:38Z
+============================================================
+{
+  "dataset": "scripted_synthetic",
+  "total_cases": 60,
+  "per_category": {
+    "package_delivery": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0
+      }
+    },
+    "night_presence": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0
+      }
+    },
+    "doorstep_loitering": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0
+      }
+    }
+  }
+}

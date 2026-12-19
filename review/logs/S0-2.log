@@ -1,0 +1,181 @@
+COMMAND: python repo tree + LOC + test count
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:19Z
+============================================================
+=== TREE (depth 3) ===
+.env.example
+.github
+.github\workflows
+.github\workflows\ci.yml
+.gitignore
+AGENTS.md
+backend
+backend\Dockerfile
+backend\package-lock.json
+backend\package.json
+backend\src
+backend\src\auth.js
+backend\src\crypto.js
+backend\src\db.js
+backend\src\monitor.js
+backend\src\routes
+backend\src\server.js
+backend\src\sockets.js
+backend\src\validators.js
+backend\tests
+backend\tests\crypto.test.js
+backend\tests\relay.test.js
+backend\tests\scaffold.test.js
+bench
+bench\audit_faces.py
+bench\clips
+bench\clips\.gitkeep
+bench\idle_cpu.py
+bench\labels.csv
+bench\plots.py
+bench\run_kpis.py
+contracts
+contracts\API.md
+contracts\command.schema.json
+contracts\envelope.schema.json
+contracts\payload.schema.json
+contracts\test_vectors.json
+dashboard
+dashboard\index.html
+dashboard\package-lock.json
+dashboard\package.json
+dashboard\postcss.config.js
+dashboard\src
+dashboard\src\App.tsx
+dashboard\src\components
+dashboard\src\index.css
+dashboard\src\lib
+dashboard\src\main.tsx
+dashboard\src\pages
+dashboard\src\vite-env.d.ts
+dashboard\tailwind.config.js
+dashboard\tests
+dashboard\tests\crypto.test.ts
+dashboard\tests\kpi.test.ts
+dashboard\tests\scaffold.test.ts
+dashboard\tsconfig.json
+dashboard\vite.config.ts
+deck
+deck\build_deck.py
+deck\SENTRA_R2.pptx
+docker-compose.yml
+docs
+docs\ARCHITECTURE.md
+docs\AUDIT.md
+docs\DEMO_RUNBOOK.md
+docs\DEMO_SCRIPT.md
+docs\figs
+docs\figs\.gitkeep
+docs\figs\bandwidth_comparison.png
+docs\figs\idle_vs_always_on.png
+docs\figs\latency_breakdown.png
+docs\figs\mask_example.png
+docs\JUDGE_QA.md
+docs\KPI.md
+docs\kpi_results.json
+docs\PRIVACY_PROOF.md
+docs\STATUS.md
+docs\THREAT_MODEL.md
+docs\WIRING.md
+edge
+edge\config.yaml
+edge\Dockerfile
+edge\models
+edge\models\.gitkeep
+edge\models\face_detection_yunet_2023mar.onnx
+edge\models\get_models.py
+edge\models\get_models.sh
+edge\models\version-RFB-320.onnx
+edge\models\yolov8n.onnx
+edge\requirements.txt
+edge\scenarios
+edge\scenarios\.gitkeep
+edge\scenarios\delivery.yaml
+edge\scenarios\door_open.yaml
+edge\scenarios\idle_noise.yaml
+edge\scenarios\loitering.yaml
+edge\scenarios\night_visitor.yaml
+edge\scenarios\pet_false_alarm.yaml
+edge\sentra
+edge\sentra\__init__.py
+edge\sentra\buffer.py
+edge\sentra\crypto.py
+edge\sentra\fsm.py
+edge\sentra\fusion.py
+edge\sentra\hw
+edge\sentra\main.py
+edge\sentra\metrics.py
+edge\sentra\privacy.py
+edge\sentra\simpanel.py
+edge\sentra\transport.py
+edge\sentra\vault.py
+edge\sentra\vision
+edge\tests
+edge\tests\conftest.py
+edge\tests\test_buffer.py
+edge\tests\test_crypto.py
+edge\tests\test_fusion.py
+edge\tests\test_orchestrator.py
+edge\tests\test_privacy.py
+edge\tests\test_scaffold.py
+edge\tests\test_simpanel.py
+edge\tests\test_transport.py
+edge\tests\test_vault.py
+edge\tests\test_vision_rules.py
+edge\tools
+edge\tools\gen_test_vectors.py
+edge\tools\pair_qr.py
+edge\tools\tamper_demo.py
+edge\tools\verify_chain.py
+LICENSE
+Makefile
+README.md
+samples
+samples\.gitkeep
+scripts
+scripts\demo_all.py
+scripts\demo_all.sh
+
+=== LOC BY EXTENSION ===
+.py: 7427 lines across 41 files
+.json: 5478 lines across 10 files
+.js: 1275 lines across 17 files
+.tsx: 884 lines across 8 files
+.md: 848 lines across 13 files
+.ts: 563 lines across 9 files
+.yaml: 150 lines across 7 files
+.yml: 130 lines across 2 files
+.sh: 19 lines across 2 files
+.html: 12 lines across 1 files
+.css: 8 lines across 1 files
+
+=== TEST FILES ===
+{
+  "edge": [
+    "edge/tests/test_buffer.py",
+    "edge/tests/test_crypto.py",
+    "edge/tests/test_fusion.py",
+    "edge/tests/test_orchestrator.py",
+    "edge/tests/test_privacy.py",
+    "edge/tests/test_scaffold.py",
+    "edge/tests/test_simpanel.py",
+    "edge/tests/test_transport.py",
+    "edge/tests/test_vault.py",
+    "edge/tests/test_vision_rules.py"
+  ],
+  "backend": [
+    "backend/tests/crypto.test.js",
+    "backend/tests/relay.test.js",
+    "backend/tests/scaffold.test.js"
+  ],
+  "dashboard": [
+    "dashboard/tests/crypto.test.ts",
+    "dashboard/tests/kpi.test.ts",
+    "dashboard/tests/scaffold.test.ts"
+  ]
+}

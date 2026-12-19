@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentra.local/contracts/envelope.schema.json",
+  "title": "SENTRA Encrypted Event Envelope",
+  "description": "Blind-relay transport envelope containing only ciphertext and AAD-authenticated routing metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "event_id", "device_id", "created_at", "seq", "iv", "ct"],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      "description": "UUIDv4 identifier for the event."
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonic sequence number."
+    },
+    "iv": {
+      "type": "string",
+      "description": "Base64-encoded 12-byte (96-bit) AES-256-GCM initialization vector."
+    },
+    "ct": {
+      "type": "string",
+      "description": "Base64-encoded ciphertext concatenated with 16-byte GCM authentication tag."
+    }
+  }
+}

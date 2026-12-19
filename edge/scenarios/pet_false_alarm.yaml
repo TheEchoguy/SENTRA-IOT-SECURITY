@@ -1,0 +1,17 @@
+name: pet_false_alarm
+description: Radar only (no PIR coincidence) -> expects 0 events
+baseline_cm: 120
+post_s: 1.0
+fake_time: "14:00"
+expected_events: 0
+steps:
+  - t: 0.0
+    pir: false
+    radar: true
+    door_open: false
+    distance_cm: 120
+  - t: 0.4
+    pir: false
+    radar: false
+    door_open: false
+    distance_cm: 120

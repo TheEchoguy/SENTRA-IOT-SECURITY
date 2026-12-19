@@ -1,0 +1,51 @@
+COMMAND: node --test tests/
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:21:00Z
+============================================================
+✔ derived keys match test vectors (26.9502ms)
+✔ decrypts Python-generated envelope to exact plaintext (4.3471ms)
+✔ verifies Python-generated HMAC command signature (3.6984ms)
+✔ 1-bit flip in ct fails decryption (4.7733ms)
+✔ 1-bit flip in iv fails decryption (5.2329ms)
+✔ 1-bit flip in AAD field 'v' fails decryption (3.1928ms)
+✔ 1-bit flip in AAD field 'event_id' fails decryption (1.9634ms)
+✔ 1-bit flip in AAD field 'device_id' fails decryption (3.8074ms)
+✔ 1-bit flip in AAD field 'created_at' fails decryption (41.8159ms)
+✔ 1-bit flip in AAD field 'seq' fails decryption (3.7635ms)
+✔ blind-relay startup self-check rejects master and vault keys in env (0.7935ms)
+✖ auth failures return 401 for missing/bad JWT and device token (111.6334ms)
+✔ idempotent POST /api/events (201 then 200) and schema rejection (400) (292.8029ms)
+✔ anchor append, duplicate 200, conflict 409 creates alert (46.0622ms)
+✔ offline monitor marks device offline after timeout and creates alert (14.9263ms)
+✔ command relay over Socket.io forwards command to /device and command:ack to /dash (69.5521ms)
+✔ backend server exports blind-relay factory and self-check (1110.2384ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1990.0302
+
+✖ failing tests:
+
+test at tests\relay.test.js:56:1
+✖ auth failures return 401 for missing/bad JWT and device token (111.6334ms)
+  Error: expected 401 "Unauthorized", got 201 "Created"
+      at TestContext.<anonymous> (file:///C:/Users/SANTHO%7E1/AppData/Local/Temp/sentra_mut_hc_fwon0/backend/tests/relay.test.js:62:73)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ----
+      at Test._assertStatus (C:\Users\Santhoshkumar\SENTRA\backend\node_modules\supertest\lib\test.js:535:14)
+      at C:\Users\Santhoshkumar\SENTRA\backend\node_modules\supertest\lib\test.js:591:13
+      at Test._assertFunction (C:\Users\Santhoshkumar\SENTRA\backend\node_modules\supertest\lib\test.js:568:13)
+      at Test.assert (C:\Users\Santhoshkumar\SENTRA\backend\node_modules\supertest\lib\test.js:432:23)
+      at localAssert (C:\Users\Santhoshkumar\SENTRA\backend\node_modules\supertest\lib\test.js:382:38)
+      at Server.<anonymous> (C:\Users\Santhoshkumar\SENTRA\backend\node_modules\supertest\lib\test.js:126:7)
+      at Server.wrapper (node:events:639:12)
+      at Server.emit (node:events:514:20)
+      at emitCloseNT (node:net:2941:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+

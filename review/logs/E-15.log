@@ -1,0 +1,5 @@
+COMMAND: 5s pre + 15s post clip timing
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:48Z
+============================================================
+pre_roll_s=5.015, total_s=20.109, frames=162, fps=8.006

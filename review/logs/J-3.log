@@ -1,0 +1,6 @@
+COMMAND: offline dependency check
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:24:43Z
+============================================================
+dashboard_index_has_cdn=False
+get_models_downloads_from_internet=True

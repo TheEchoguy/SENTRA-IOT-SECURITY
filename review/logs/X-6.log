@@ -1,0 +1,5 @@
+COMMAND: X-6
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:55Z
+============================================================
+ack={'nonce': '4e5dff6355715b445b51c5c5bb566bd8', 'cmd': 'BUZZER_ON', 'accepted': True, 'reason': None}, clamped_duration=10.0

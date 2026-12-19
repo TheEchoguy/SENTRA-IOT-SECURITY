@@ -1,0 +1,41 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_vault.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:50Z
+============================================================
+FF...                                                                    [100%]
+================================== FAILURES ===================================
+________________________ test_clean_vault_verifies_ok _________________________
+
+tmp_path = WindowsPath('C:/Users/Santhoshkumar/AppData/Local/Temp/pytest-of-Santhoshkumar/pytest-12/test_clean_vault_verifies_ok0')
+
+    def test_clean_vault_verifies_ok(tmp_path: Path) -> None:
+        vault, anchors, _ = _make_vault(tmp_path)
+        res = verify(vault.db_path, anchors=anchors)
+>       assert res.ok is True
+E       AssertionError: assert False is True
+E        +  where False = VerifyResult(ok=False, verdict='BROKEN at seq 1', checked_rows=0, tip_seq=3, tip_hash='0000000000000000000000000000000000000000000000000000000000000000').ok
+
+edge\tests\test_vault.py:57: AssertionError
+____________________________ test_tamper_edit_row _____________________________
+
+tmp_path = WindowsPath('C:/Users/Santhoshkumar/AppData/Local/Temp/pytest-of-Santhoshkumar/pytest-12/test_tamper_edit_row0')
+
+    def test_tamper_edit_row(tmp_path: Path) -> None:
+        vault, anchors, _ = _make_vault(tmp_path)
+        tamper_edit_row(vault.db_path, seq=2, category="forged_event")
+        res = verify(vault.db_path, anchors=anchors)
+        assert res.ok is False
+>       assert res.verdict == "BROKEN at seq 2"
+E       AssertionError: assert 'BROKEN at seq 1' == 'BROKEN at seq 2'
+E         
+E         - BROKEN at seq 2
+E         ?               ^
+E         + BROKEN at seq 1
+E         ?               ^
+
+edge\tests\test_vault.py:67: AssertionError
+=========================== short test summary info ===========================
+FAILED edge/tests/test_vault.py::test_clean_vault_verifies_ok - AssertionErro...
+FAILED edge/tests/test_vault.py::test_tamper_edit_row - AssertionError: asser...
+2 failed, 3 passed in 0.42s
+

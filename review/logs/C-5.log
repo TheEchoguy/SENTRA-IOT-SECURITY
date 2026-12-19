@@ -1,0 +1,12 @@
+COMMAND: 8 bit-flip variants x 3 implementations (24 checks)
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:50Z
+============================================================
+ct          | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+iv          | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+tag         | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+v           | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+event_id    | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+device_id   | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+created_at  | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)
+seq         | py=REJECTED(InvalidTag) | node=REJECTED(OperationError) | dash=REJECTED(OperationError)

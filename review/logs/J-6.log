@@ -1,0 +1,5 @@
+COMMAND: make test
+EXIT_CODE: 127
+TIMESTAMP: 2026-12-19T08:24:43Z
+============================================================
+make not installed on Windows host.

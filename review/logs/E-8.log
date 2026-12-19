@@ -1,0 +1,5 @@
+COMMAND: coincidence 2.9s vs 3.2s
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:17Z
+============================================================
+hit_2.9s=True, hit_3.2s=False

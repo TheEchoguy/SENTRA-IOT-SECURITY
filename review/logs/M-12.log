@@ -1,0 +1,30 @@
+COMMAND: node --test tests/
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:58Z
+============================================================
+✔ derived keys match test vectors (26.2794ms)
+✔ decrypts Python-generated envelope to exact plaintext (13.2312ms)
+✔ verifies Python-generated HMAC command signature (115.6634ms)
+✔ 1-bit flip in ct fails decryption (159.8968ms)
+✔ 1-bit flip in iv fails decryption (20.9868ms)
+✔ 1-bit flip in AAD field 'v' fails decryption (6.7044ms)
+✔ 1-bit flip in AAD field 'event_id' fails decryption (10.8005ms)
+✔ 1-bit flip in AAD field 'device_id' fails decryption (3.1253ms)
+✔ 1-bit flip in AAD field 'created_at' fails decryption (3.1971ms)
+✔ 1-bit flip in AAD field 'seq' fails decryption (61.3539ms)
+✔ blind-relay startup self-check rejects master and vault keys in env (3.8247ms)
+✔ auth failures return 401 for missing/bad JWT and device token (180.4272ms)
+✔ idempotent POST /api/events (201 then 200) and schema rejection (400) (30.3321ms)
+✔ anchor append, duplicate 200, conflict 409 creates alert (36.1321ms)
+✔ offline monitor marks device offline after timeout and creates alert (42.056ms)
+✔ command relay over Socket.io forwards command to /device and command:ack to /dash (155.7049ms)
+✔ backend server exports blind-relay factory and self-check (1310.1692ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2148.7339
+

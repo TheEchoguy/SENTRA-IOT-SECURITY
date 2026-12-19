@@ -1,0 +1,9 @@
+COMMAND: regex secret scan working tree
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:19:52Z
+============================================================
+.env present in root: False
+.env in .gitignore: True
+Potential real-secret hits (1):
+KV  dashboard\src\App.tsx:34: KEY=sentra_mas...
+git log NOT checked (no .git directory).

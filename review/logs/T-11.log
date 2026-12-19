@@ -1,0 +1,6 @@
+COMMAND: T-11
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:15Z
+============================================================
+clean=OK
+tampered=BROKEN at seq 1

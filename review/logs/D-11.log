@@ -1,0 +1,6 @@
+COMMAND: XSS sink audit in dashboard/src
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:25:02Z
+============================================================
+unsafe_sinks=[]
+All fields rendered as React JSX text nodes.

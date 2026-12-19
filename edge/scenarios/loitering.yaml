@@ -1,0 +1,18 @@
+name: loitering
+description: PIR + Radar with person staying in monitored zone >= loiter_s -> expects doorstep_loitering
+baseline_cm: 120
+post_s: 2.5
+loiter_s: 1.5
+fake_time: "15:00"
+expected_category: doorstep_loitering
+steps:
+  - t: 0.0
+    pir: true
+    radar: false
+    door_open: false
+    distance_cm: 120
+  - t: 0.3
+    pir: true
+    radar: true
+    door_open: false
+    distance_cm: 120

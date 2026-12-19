@@ -1,0 +1,26 @@
+COMMAND: P-7
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:52Z
+============================================================
+{
+  "0.2": {
+    "withheld": false,
+    "has_img": true
+  },
+  "0.3": {
+    "withheld": true,
+    "has_img": false
+  },
+  "0.45": {
+    "withheld": true,
+    "has_img": false
+  },
+  "0.55": {
+    "withheld": false,
+    "has_img": true
+  },
+  "0.9": {
+    "withheld": false,
+    "has_img": true
+  }
+}

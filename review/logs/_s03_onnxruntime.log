@@ -1,0 +1,6 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -c import onnxruntime as ort; print('onnxruntime:', ort.__version__)
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:22Z
+============================================================
+onnxruntime: 1.32.0
+

@@ -1,0 +1,61 @@
+clip_file,label,time_of_day,notes
+synthetic:pkg_pos_00,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_01,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_02,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_03,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_04,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_05,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_06,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_07,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_08,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_pos_09,package_delivery,14:00,person + ultrasonic trigger
+synthetic:pkg_neg_00,not_package_delivery,14:00,empty ultrasonic
+synthetic:pkg_neg_01,not_package_delivery,14:00,empty ultrasonic
+synthetic:pkg_neg_02,not_package_delivery,14:00,empty ultrasonic
+synthetic:pkg_neg_03,not_package_delivery,14:00,empty ultrasonic
+synthetic:pkg_neg_04,not_package_delivery,14:00,empty ultrasonic
+synthetic:pkg_neg_05,not_package_delivery,14:00,daytime pass without ultrasonic
+synthetic:pkg_neg_06,not_package_delivery,14:00,daytime pass without ultrasonic
+synthetic:pkg_neg_07,not_package_delivery,14:00,daytime pass without ultrasonic
+synthetic:pkg_neg_08,not_package_delivery,14:00,daytime pass without ultrasonic
+synthetic:pkg_neg_09,not_package_delivery,14:00,daytime pass without ultrasonic
+synthetic:night_pos_00,night_presence,22:05,2 consecutive frames at night
+synthetic:night_pos_01,night_presence,22:30,2 consecutive frames at night
+synthetic:night_pos_02,night_presence,23:00,2 consecutive frames at night
+synthetic:night_pos_03,night_presence,23:45,2 consecutive frames at night
+synthetic:night_pos_04,night_presence,00:10,2 consecutive frames at night
+synthetic:night_pos_05,night_presence,01:20,2 consecutive frames at night
+synthetic:night_pos_06,night_presence,02:30,2 consecutive frames at night
+synthetic:night_pos_07,night_presence,03:15,2 consecutive frames at night
+synthetic:night_pos_08,night_presence,04:00,2 consecutive frames at night
+synthetic:night_pos_09,night_presence,04:55,2 consecutive frames at night
+synthetic:night_neg_00,not_night_presence,23:30,single flicker
+synthetic:night_neg_01,not_night_presence,23:30,single flicker
+synthetic:night_neg_02,not_night_presence,23:30,single flicker
+synthetic:night_neg_03,not_night_presence,23:30,single flicker
+synthetic:night_neg_04,not_night_presence,23:30,single flicker
+synthetic:night_neg_05,not_night_presence,13:00,daytime
+synthetic:night_neg_06,not_night_presence,13:00,daytime
+synthetic:night_neg_07,not_night_presence,13:00,daytime
+synthetic:night_neg_08,not_night_presence,13:00,daytime
+synthetic:night_neg_09,not_night_presence,13:00,daytime
+synthetic:loiter_pos_00,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_01,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_02,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_03,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_04,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_05,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_06,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_07,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_08,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_pos_09,doorstep_loitering,15:00,in-zone >= 20s
+synthetic:loiter_neg_00,not_doorstep_loitering,15:00,outside zone
+synthetic:loiter_neg_01,not_doorstep_loitering,15:00,outside zone
+synthetic:loiter_neg_02,not_doorstep_loitering,15:00,outside zone
+synthetic:loiter_neg_03,not_doorstep_loitering,15:00,outside zone
+synthetic:loiter_neg_04,not_doorstep_loitering,15:00,outside zone
+synthetic:loiter_neg_05,not_doorstep_loitering,15:00,below loiter_s
+synthetic:loiter_neg_06,not_doorstep_loitering,15:00,below loiter_s
+synthetic:loiter_neg_07,not_doorstep_loitering,15:00,below loiter_s
+synthetic:loiter_neg_08,not_doorstep_loitering,15:00,below loiter_s
+synthetic:loiter_neg_09,not_doorstep_loitering,15:00,below loiter_s

@@ -1,0 +1,9 @@
+COMMAND: payload edge cases x 3 impls
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:53Z
+============================================================
+empty_obj       | py=True | node=True | dash=True
+1mb_payload     | py=True | node=True | dash=True
+unicode_emoji   | py=True | node=False | dash=False
+null_snapshot   | py=True | node=True | dash=True
+withheld_true   | py=True | node=True | dash=True

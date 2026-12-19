@@ -1,0 +1,41 @@
+COMMAND: P-6
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:52Z
+============================================================
+{
+  "masked": {
+    "auditor_model": "UltraFace-RFB-320 (ONNX Runtime)",
+    "directory": "C:\\Users\\SANTHO~1\\AppData\\Local\\Temp\\sentra_p9_04tenlga\\masked",
+    "total_snapshots": 10,
+    "residual_faces_found": 0,
+    "ratio": "0/10",
+    "compliant": true,
+    "flagged_files": []
+  },
+  "unmasked": {
+    "auditor_model": "UltraFace-RFB-320 (ONNX Runtime)",
+    "directory": "C:\\Users\\SANTHO~1\\AppData\\Local\\Temp\\sentra_p9_04tenlga\\orig",
+    "total_snapshots": 10,
+    "residual_faces_found": 4,
+    "ratio": "4/10",
+    "compliant": false,
+    "flagged_files": [
+      {
+        "file": "orig_02.jpg",
+        "faces": 1
+      },
+      {
+        "file": "orig_04.jpg",
+        "faces": 1
+      },
+      {
+        "file": "orig_07.jpg",
+        "faces": 1
+      },
+      {
+        "file": "orig_09.jpg",
+        "faces": 1
+      }
+    ]
+  }
+}

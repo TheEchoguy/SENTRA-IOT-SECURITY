@@ -1,0 +1,5 @@
+COMMAND: make setup
+EXIT_CODE: 127
+TIMESTAMP: 2026-12-19T08:19:32Z
+============================================================
+make is not installed on this Windows host.

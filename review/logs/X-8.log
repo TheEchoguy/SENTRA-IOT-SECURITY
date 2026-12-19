@@ -1,0 +1,5 @@
+COMMAND: X-8
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:55Z
+============================================================
+{"nonce": "01c62dbfd2f2e34a0d6b9e24d059e348", "cmd": "LED_ON", "accepted": false, "reason": "bad_sig"}

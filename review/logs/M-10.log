@@ -1,0 +1,68 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_privacy.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:55Z
+============================================================
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+_____________ test_person_box_blurs_person_and_fills_static_mask ______________
+
+    def test_person_box_blurs_person_and_fills_static_mask() -> None:
+        cfg = load_privacy_config(CONFIG_PATH)
+        frame, person_box = _make_synthetic_entryway_frame(640, 480)
+        scaled_box = [
+            person_box[0] * (640 / 800),
+            person_box[1] * (480 / 600),
+            person_box[2] * (640 / 800),
+            person_box[3] * (480 / 600),
+        ]
+        orig_copy = frame.copy()
+    
+        masked, faces_found = mask_snapshot(
+            frame,
+            [scaled_box],
+            static_masks=cfg["static_masks"],
+            mode="person_box",
+        )
+    
+        assert np.array_equal(frame, orig_copy)  # Input frame must never be mutated
+        assert isinstance(faces_found, int) and faces_found >= 0
+    
+        # Static corridor mask region must be filled solid dark.
+        patch = masked[40:120, 20:80]
+>       assert np.all(patch == np.array(DEFAULT_MASK_COLOR, dtype=np.uint8))
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x00000228AAEEB4F0>(array([[[140,..., dtype=uint8) == array([20, 24..., dtype=uint8)
+E        +    where <function all at 0x00000228AAEEB4F0> = np.all
+E           
+E           Use -v to get more diff)
+
+edge\tests\test_privacy.py:75: AssertionError
+______________ test_face_plus_head_fallback_blurs_top_30_percent ______________
+
+    def test_face_plus_head_fallback_blurs_top_30_percent() -> None:
+        class EmptyFaceDetector:
+            def detect_faces(self, _crop: np.ndarray) -> list[tuple[int, int, int, int]]:
+                return []
+    
+        frame, person_box = _make_synthetic_entryway_frame(640, 480)
+        box = [260, 100, 420, 420]
+        masked, faces_found = mask_snapshot(
+            frame,
+            [box],
+            static_masks=[],
+            mode="face_plus_head",
+            face_detector=EmptyFaceDetector(),
+        )
+        assert faces_found == 0
+        head_y2 = 100 + int(round((420 - 100) * 0.30))
+>       assert not np.array_equal(masked[100:head_y2, 260:420], frame[100:head_y2, 260:420])
+E       assert not True
+E        +  where True = <function array_equal at 0x00000228AAEFC230>(array([[[ 52,  62,  74],\n        [ 52,  62,  74],\n        [ 52,  62,  74],\n        ...,\n        [ 52,  62,  74],\n     ...     ...,\n        [205, 190, 175],\n        [205, 190, 175],\n        [205, 190, 175]]], shape=(96, 160, 3), dtype=uint8), array([[[ 52,  62,  74],\n        [ 52,  62,  74],\n        [ 52,  62,  74],\n        ...,\n        [ 52,  62,  74],\n     ...     ...,\n        [205, 190, 175],\n        [205, 190, 175],\n        [205, 190, 175]]], shape=(96, 160, 3), dtype=uint8))
+E        +    where <function array_equal at 0x00000228AAEFC230> = np.array_equal
+
+edge\tests\test_privacy.py:100: AssertionError
+=========================== short test summary info ===========================
+FAILED edge/tests/test_privacy.py::test_person_box_blurs_person_and_fills_static_mask
+FAILED edge/tests/test_privacy.py::test_face_plus_head_fallback_blurs_top_30_percent
+2 failed, 2 passed in 0.36s
+

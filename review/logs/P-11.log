@@ -1,0 +1,69 @@
+COMMAND: P-11
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:53Z
+============================================================
+{
+  "category": "package_delivery",
+  "chain": {
+    "row_hash": "f1da79a3b9ff76cad57921f2c72717d01e12425cdf3d0182ca32ad3f4333051e",
+    "seq": 1
+  },
+  "clip": {
+    "raw_bytes_equiv": 6451200,
+    "seconds": 0.766,
+    "sha256": "02f5de8035d670b6455137b4e8e6f4745502b1a0b4837b1606635c4721a83b58",
+    "stored_bytes": 26338
+  },
+  "confidence": 0.945,
+  "detections": [
+    {
+      "bbox": [
+        260.0,
+        120.0,
+        390.0,
+        420.0
+      ],
+      "cls": "person",
+      "conf": 0.9
+    },
+    {
+      "bbox": [
+        260.0,
+        120.0,
+        390.0,
+        420.0
+      ],
+      "cls": "person",
+      "conf": 0.9
+    },
+    {
+      "bbox": [
+        260.0,
+        120.0,
+        390.0,
+        420.0
+      ],
+      "cls": "person",
+      "conf": 0.9
+    }
+  ],
+  "masked": {
+    "faces_found": 0,
+    "mode": "person_box",
+    "persons": 1
+  },
+  "rule_detail": "package_delivery (trigger=ultrasonic); doorstep_loitering (0.8s in zone); night_presence (>=2 consecutive frames)",
+  "snapshot_jpeg_b64": "<b64 len=9132>",
+  "snapshot_withheld": false,
+  "timings_ms": {
+    "encrypt": 0.0,
+    "freeze_to_infer": 0.0,
+    "infer": 0.01,
+    "mask": 24.267,
+    "processing_total": 31.0,
+    "send": 0.0,
+    "store": 10.756,
+    "time_to_alert": 578.0
+  },
+  "trigger_source": "ultrasonic"
+}

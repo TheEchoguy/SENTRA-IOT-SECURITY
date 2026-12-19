@@ -1,0 +1,24 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -c import sys; sys.path.insert(0,'edge'); from sentra.transport import EdgeTransport; import inspect; src=inspect.getsource(EdgeTransport._setup_socketio); print(src); assert 'reconnection=True' in src
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:44Z
+============================================================
+    def _setup_socketio(self) -> None:
+        sio = socketio.Client(reconnection=True, reconnection_delay=1, reconnection_delay_max=30)
+
+        @sio.on("command", namespace="/device")
+        def _on_command(data: dict[str, Any]) -> None:
+            ack = self.handle_command(data)
+            sio.emit("ack", ack, namespace="/device")
+
+        self._sio = sio
+        try:
+            sio.connect(
+                self.backend_url,
+                namespaces=["/device"],
+                auth={"token": self.device_token, "device_id": self.device_id},
+                wait_timeout=5,
+            )
+        except Exception as exc:
+            logger.warning(json.dumps({"event": "socketio_connect_failed", "error": str(exc)}))
+
+

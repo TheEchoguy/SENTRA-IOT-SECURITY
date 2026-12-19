@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentra.local/contracts/command.schema.json",
+  "title": "SENTRA Actuator Command",
+  "description": "HMAC-SHA256 signed command sent from resident dashboard to edge device via blind relay.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cmd", "arg", "ts", "nonce", "sig"],
+  "properties": {
+    "cmd": {
+      "type": "string",
+      "enum": ["BUZZER_ON", "LED_ON", "LED_OFF", "VERIFY_CHAIN"]
+    },
+    "arg": {
+      "type": ["number", "null"]
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Epoch timestamp in milliseconds."
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "16 random bytes encoded as 32 lowercase hex characters."
+    },
+    "sig": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "HMAC-SHA256 signature in lowercase hex."
+    }
+  }
+}

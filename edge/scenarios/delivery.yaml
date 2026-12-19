@@ -1,0 +1,18 @@
+name: delivery
+description: PIR + Radar + ultrasonic floor drop with person present -> expects package_delivery
+baseline_cm: 120
+post_s: 1.5
+fake_time: "14:00"
+ultrasonic_drop: true
+expected_category: package_delivery
+steps:
+  - t: 0.0
+    pir: true
+    radar: false
+    door_open: false
+    distance_cm: 120
+  - t: 0.3
+    pir: true
+    radar: true
+    door_open: false
+    distance_cm: 95

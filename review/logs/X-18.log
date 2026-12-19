@@ -1,0 +1,12 @@
+COMMAND: X-18
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:56Z
+============================================================
+[
+  {
+    "id": 1,
+    "ts": 1797668516821,
+    "type": "anchor_conflict",
+    "detail": "Anchor conflict for d1 seq 1: expected aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, got bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+]

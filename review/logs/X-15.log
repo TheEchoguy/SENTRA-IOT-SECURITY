@@ -1,0 +1,15 @@
+COMMAND: X-15
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:21:56Z
+============================================================
+bad_json=400
+missing=400
+6mb=413
+6mb_body=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>PayloadTooLargeError: request entity too large<br> &nbsp; &nbsp;at readStream (C:\Users\Santhoshkumar\SENTRA\backend\node_modules\raw-body\index.js:163:17)<br> &nbsp; &nbsp;at getRawBody (C:\Users

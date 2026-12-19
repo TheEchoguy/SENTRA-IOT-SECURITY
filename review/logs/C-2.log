@@ -1,0 +1,6 @@
+COMMAND: Python encrypt -> Dashboard crypto.ts decrypt
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:46Z
+============================================================
+{"category":"package_delivery","chain":{"row_hash":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","seq":1},"clip":{"raw_bytes_equiv":147456000,"seconds":20,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","stored_bytes":4096},"confidence":0.93,"detections":[{"bbox":[10,20,100,200],"cls":"person","conf":0.93}],"masked":{"faces_found":0,"mode":"person_box","persons":1},"rule_detail":"parcel dropped — unicode ✓📦","snapshot_jpeg_b64":null,"snapshot_withheld":false,"timings_ms":{"encrypt":0.2,"freeze_to_infer":1,"infer":10,"mask":5,"processing_total":23.2,"send":3,"store":4,"time_to_alert":24.2},"trigger_source":"ultrasonic"}
+

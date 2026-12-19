@@ -1,0 +1,7 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests -q -p no:randomly
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:56Z
+============================================================
+..................................................                       [100%]
+50 passed in 23.19s
+

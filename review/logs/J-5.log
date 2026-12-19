@@ -1,0 +1,7 @@
+COMMAND: J-5
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:24:43Z
+============================================================
+samples=[]
+models_gitignored=True
+local_onnx={'face_detection_yunet_2023mar.onnx': 232589, 'version-RFB-320.onnx': 1270727, 'yolov8n.onnx': 12845642} (13.68 MB)

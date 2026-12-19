@@ -1,0 +1,5 @@
+COMMAND: T-9
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:06Z
+============================================================
+verdict=OK; documented in docs/THREAT_MODEL.md non-goals / residual risks

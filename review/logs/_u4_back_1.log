@@ -1,0 +1,34 @@
+COMMAND: npm test
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:25Z
+============================================================
+
+> sentra-backend@0.1.0 test
+> node --test tests/
+
+✔ derived keys match test vectors (17.4444ms)
+✔ decrypts Python-generated envelope to exact plaintext (2.3904ms)
+✔ verifies Python-generated HMAC command signature (1.8106ms)
+✔ 1-bit flip in ct fails decryption (1.9258ms)
+✔ 1-bit flip in iv fails decryption (1.2887ms)
+✔ 1-bit flip in AAD field 'v' fails decryption (7.3557ms)
+✔ 1-bit flip in AAD field 'event_id' fails decryption (9.2369ms)
+✔ 1-bit flip in AAD field 'device_id' fails decryption (16.1104ms)
+✔ 1-bit flip in AAD field 'created_at' fails decryption (3.0872ms)
+✔ 1-bit flip in AAD field 'seq' fails decryption (2.6463ms)
+✔ blind-relay startup self-check rejects master and vault keys in env (0.8918ms)
+✔ auth failures return 401 for missing/bad JWT and device token (76.5787ms)
+✔ idempotent POST /api/events (201 then 200) and schema rejection (400) (53.9718ms)
+✔ anchor append, duplicate 200, conflict 409 creates alert (35.109ms)
+✔ offline monitor marks device offline after timeout and creates alert (23.5327ms)
+✔ command relay over Socket.io forwards command to /device and command:ack to /dash (38.1246ms)
+✔ backend server exports blind-relay factory and self-check (517.5222ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1308.1824
+

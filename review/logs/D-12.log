@@ -1,0 +1,6 @@
+COMMAND: storage audit
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:25:02Z
+============================================================
+forbidden_storage=[]
+master_in_sessionStorage=True

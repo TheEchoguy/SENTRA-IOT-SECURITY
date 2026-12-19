@@ -1,0 +1,6 @@
+COMMAND: Ajv schema validation (valid + broken)
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:54Z
+============================================================
+{"valid_env":true,"valid_cmd":true,"missing_iv":true,"extra_field":true,"wrong_v":true}
+

@@ -1,0 +1,5 @@
+COMMAND: X-4
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:55Z
+============================================================
+[{"nonce": "44444444444444444444444444444444", "cmd": "LED_ON", "accepted": true, "reason": null}, {"nonce": "44444444444444444444444444444444", "cmd": "LED_ON", "accepted": false, "reason": "replay"}]

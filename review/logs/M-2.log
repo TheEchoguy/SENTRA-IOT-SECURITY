@@ -1,0 +1,36 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_crypto.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:36Z
+============================================================
+.F.........                                                              [100%]
+================================== FAILURES ===================================
+________________________ test_decrypt_vector_envelope _________________________
+
+    def test_decrypt_vector_envelope() -> None:
+        vectors = _load_vectors()
+        enc_key, _ = derive_keys(vectors["master_key_b64"])
+>       decrypted = decrypt_payload(enc_key, vectors["envelope"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+edge\tests\test_crypto.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+enc_key = b'2\xffT\xa3#\xdeG\tFO\xc4\xfd\x16\x92\xbe\xd1y]3\xdf,\xe0\xb1\xa8]R)y\x86?\x94d'
+envelope = {'v': 1, 'event_id': '550e8400-e29b-41d4-a716-446655440000', 'device_id': 'sentra-edge-01', 'created_at': '2026-12-19T07:15:00Z', ...}
+
+    def decrypt_payload(enc_key: bytes, envelope: dict[str, Any]) -> dict[str, Any]:
+        """Decrypt and authenticate a SENTRA envelope, returning the parsed payload dict."""
+        iv = base64.b64decode(envelope["iv"], validate=True)
+        if len(iv) != IV_LEN:
+            raise ValueError(f"IV must be {IV_LEN} bytes, got {len(iv)}")
+        ct_and_tag = base64.b64decode(envelope["ct"], validate=True)
+        aad = _build_aad(envelope)
+>       plaintext = AESGCM(enc_key).decrypt(iv, ct_and_tag, aad)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       cryptography.exceptions.InvalidTag
+
+C:\Users\Santhoshkumar\AppData\Local\Temp\sentra_mut_hc_fwon0\edge\sentra\crypto.py:107: InvalidTag
+=========================== short test summary info ===========================
+FAILED edge/tests/test_crypto.py::test_decrypt_vector_envelope - cryptography...
+1 failed, 10 passed in 0.16s
+

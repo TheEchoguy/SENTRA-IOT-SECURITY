@@ -1,0 +1,42 @@
+services:
+  relay:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: sentra-relay
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      DB_PATH: /data/sentra.db
+      STATIC_DIR: /app/dashboard/dist
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env}
+      DEVICE_API_KEY: ${DEVICE_API_KEY:-change-me-in-env}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+    volumes:
+      - sentra_data:/data
+    restart: unless-stopped
+
+  edge-sim:
+    profiles: ["edge-sim"]
+    build:
+      context: .
+      dockerfile: edge/Dockerfile
+    container_name: sentra-edge-sim
+    depends_on:
+      - relay
+    environment:
+      SENTRA_SIMULATE: "1"
+      SENTRA_BACKEND_URL: http://relay:3000
+      SENTRA_DEVICE_ID: ${SENTRA_DEVICE_ID:-sentra-sim-01}
+      SENTRA_DEVICE_TOKEN: ${DEVICE_API_KEY:-change-me-in-env}
+      SENTRA_CLIP: ${SENTRA_CLIP:-/samples/sample.mp4}
+      SENTRA_SCENARIO: ${SENTRA_SCENARIO:-package_delivery}
+      SENTRA_CONFIG: /app/edge/config.yaml
+    volumes:
+      - ./samples:/samples:ro
+    restart: "no"
+
+volumes:
+  sentra_data:

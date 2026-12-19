@@ -1,0 +1,10 @@
+COMMAND: K-3
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:24:36Z
+============================================================
+{
+  "mean_envelope_bytes": 12962.5,
+  "raw_20s_clip_equiv_bytes": 147456000,
+  "reduction_pct": 99.9912,
+  "source": "docs/kpi_results.json (N=20)"
+}

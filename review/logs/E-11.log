@@ -1,0 +1,13 @@
+COMMAND: ultrasonic trigger with no person
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:24Z
+============================================================
+events=0
+{"ts":1797668544.223,"stage":"state_change","duration_ms":0.0,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"CAPTURING"}
+{"ts":1797668544.56,"stage":"capture_session","duration_ms":337.255,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"CAPTURING","trigger_source":"ultrasonic","frames":5}
+{"ts":1797668544.56,"stage":"state_change","duration_ms":0.0,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"ANALYZING"}
+{"ts":1797668544.56,"stage":"infer","duration_ms":0.011,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"ANALYZING","sampled_frames":2}
+{"ts":1797668544.561,"stage":"discard","duration_ms":0.0,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"ANALYZING","reason":"no_rule_match"}
+{"ts":1797668544.561,"stage":"state_change","duration_ms":0.0,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"COOLDOWN"}
+{"ts":1797668544.561,"stage":"state_change","duration_ms":0.0,"event_id":"ee4b98e6-08a0-4d65-ad1e-73ba10123165","state":"IDLE"}
+

@@ -1,0 +1,66 @@
+{
+  "master_key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "enc_key_hex": "32ff54a323de4709464fc4fd1692bed1795d33df2ce0b1a85d522979863f9464",
+  "cmd_key_hex": "81488950cd0bb7caf0b4443cffe03bf92b01184e9a69f8a9a1b6650cbb1ede87",
+  "envelope": {
+    "v": 1,
+    "event_id": "550e8400-e29b-41d4-a716-446655440000",
+    "device_id": "sentra-edge-01",
+    "created_at": "2026-12-19T07:15:00Z",
+    "seq": 1,
+    "iv": "EBESExQVFhcYGRob",
+    "ct": "SL3H9Jirk7zyfbd6lP3VBwF22UcPuDQHm0mkQZLGOdQigrrlCWT2IHbJ4ylYStaadqxgBnz8NSapWv2OGFSG6H7/u24GrYY189F05+FJcvRjkkBkqT391dDRfF2WUtxT+QHRshKmY/LUlPz7v3M66FiZiaIru+Fl7yrD/DYSz++ES6KJGGL6AmhB7LkO1b82oKoemIesMAMBNJy7KnG6+h/AqIPL51XdaMgLDPzdVqDK0XBV61wjYKVU15rabdEhci+WOqwcAjn96fivvWEozFxgjlF2NpnJ84LOlWjsC89h+GsNS2PQQoD97HJ7gWvqjC/G3PjRzriCI3h1P3Pz04k4SyzK7KGue0q5XQ7MBTUr/j2zYSHSvtXCe5IVnUxPZhNOO8RxZ9DwCbF4WPRf9nJYSHIQt+4F5ebcVCUhT28i1oWmJNrhI/ksGbAOT7La7IUHSCp9Ftgx5LduVKnOyOZ8pe3Q12YMMkR9kfdZpmCRSQbzhNYB6S2vA61zwiTq1SFtR9Qy8w3gsSWIJ7A5AX7x5gbBinDhAaRnLamZjUmKeFtVSDmCvCeSuuCMGakZa+Pax0EhLqK9tpY69ymLaXgC5k+GYbq9zCJuQkB5ry/pLBkoYoQ/lI7o7I2trfUkVxqm3+NokrXLPYanGoq0D535omfP9sEAguJSpc7ciXO7IKVIMBGbYzsvTasNLBy6ugQjZn7QRBt3O1v5pdx0X3jGtP6fJfQNXGoKWNstKlOKKSV+l/PzF9a7jImwgRSmcTZMRYcXws56gkj194ckYy3h0lqk83gx7i6FF/mLebnhRr7k0cAwEP9KnL6336j2vPhhQ1hMlOAkGiY2HjDS/QbAyDvRmzTX+eBjimTAAIddkUK1Cq2EbOsZQB5UEvdXc7RQaBtiNlgMHck/EPpskq/EJlCs8BrpUcSr69rYRgsOfK2n7HTsyuZmMYewZaH3"
+  },
+  "plaintext": {
+    "category": "package_delivery",
+    "confidence": 0.91,
+    "trigger_source": "pir+radar",
+    "rule_detail": "parcel detected at doorstep zone",
+    "detections": [
+      {
+        "label": "parcel",
+        "confidence": 0.91,
+        "bbox": [
+          120,
+          220,
+          260,
+          340
+        ]
+      }
+    ],
+    "masked": {
+      "mode": "face_blur",
+      "persons": 1,
+      "faces_found": 1
+    },
+    "snapshot_jpeg_b64": null,
+    "snapshot_withheld": false,
+    "clip": {
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "stored_bytes": 123456,
+      "seconds": 5.0,
+      "raw_bytes_equiv": 1500000
+    },
+    "chain": {
+      "seq": 1,
+      "row_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "timings_ms": {
+      "freeze_to_infer": 12.5,
+      "infer": 85.2,
+      "mask": 14.1,
+      "store": 6.4,
+      "encrypt": 1.3,
+      "send": 28.0,
+      "processing_total": 119.5,
+      "time_to_alert": 147.5
+    }
+  },
+  "command": {
+    "cmd": "BUZZER_ON",
+    "arg": 3,
+    "ts": 1797664500000,
+    "nonce": "0123456789abcdef0123456789abcdef",
+    "sig": "d95a9376c15aa6d264028a88f4d941b334bab667cdfa7cbd6fa609b64973a1ac"
+  }
+}

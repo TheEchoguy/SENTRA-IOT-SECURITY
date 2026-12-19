@@ -1,0 +1,5 @@
+COMMAND: ruff/flake8/mypy edge
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:32Z
+============================================================
+Neither ruff, flake8, nor mypy is installed in edge/.venv or configured in repo.

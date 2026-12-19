@@ -1,0 +1,8 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m flake8 edge
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:19:32Z
+============================================================
+
+--- STDERR ---
+C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe: No module named flake8
+

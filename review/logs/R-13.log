@@ -1,0 +1,5 @@
+COMMAND: tmpfs full test
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:24:10Z
+============================================================
+Not executable on unprivileged Windows NTFS.

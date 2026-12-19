@@ -1,0 +1,7 @@
+COMMAND: HKDF key separation
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:50Z
+============================================================
+keys_differ=True
+cmd_with_enc_rejected=True
+enc_with_cmd_rejected=True

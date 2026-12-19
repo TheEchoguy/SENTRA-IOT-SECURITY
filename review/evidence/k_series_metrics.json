@@ -1,0 +1,132 @@
+{
+  "machine": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 170 Stepping 4, GenuineIntel | 18 cores | NOT Raspberry Pi",
+  "K-1": {
+    "320x320": {
+      "N": 100,
+      "mean": 97.963,
+      "p50": 47.859,
+      "p95": 283.773,
+      "max": 404.251
+    },
+    "416x416": {
+      "N": 100,
+      "mean": 129.118,
+      "p50": 16.153,
+      "p95": 747.926,
+      "max": 1590.983
+    }
+  },
+  "K-2": {
+    "mismatch_found": true,
+    "note": "encrypt_ms=0.0 and send_ms=0.0 in encrypted payload"
+  },
+  "K-3": {
+    "mean_envelope_bytes": 12962.5,
+    "raw_20s_clip_equiv_bytes": 147456000,
+    "reduction_pct": 99.9912,
+    "source": "docs/kpi_results.json (N=20)"
+  },
+  "K-4": {
+    "standby": {
+      "duration_s": 60.0,
+      "samples": 60,
+      "cpu_pct_mean": 10.62,
+      "cpu_pct_max": 436.8,
+      "rss_mb_mean": 128.44,
+      "rss_mb_max": 128.47
+    },
+    "always_on_5fps": {
+      "duration_s": 60.0,
+      "target_fps": 5.0,
+      "frames_inferred": 284,
+      "samples": 59,
+      "cpu_pct_mean": 1005.46,
+      "cpu_pct_max": 1120.3,
+      "rss_mb_mean": 154.72,
+      "rss_mb_max": 154.73
+    }
+  },
+  "K-6": {
+    "python_60kb_enc_dec_ms": {
+      "N": 1000,
+      "mean": 0.582,
+      "p50": 0.538,
+      "p95": 0.89,
+      "max": 3.084
+    },
+    "node_webcrypto_60kb_enc_dec_ms": {
+      "N": 1000,
+      "mean": 0.25,
+      "p50": 0.179,
+      "p95": 0.354,
+      "max": 12.592
+    }
+  },
+  "K-7": {
+    "N": 200,
+    "concurrency": 20,
+    "errors": 0,
+    "latency_ms": {
+      "N": 200,
+      "mean": 14.94,
+      "p50": 13.128,
+      "p95": 35.295,
+      "max": 46.17
+    }
+  },
+  "K-8": {
+    "dataset": "scripted_synthetic",
+    "total_cases": 60,
+    "per_category": {
+      "package_delivery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        }
+      },
+      "night_presence": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        }
+      },
+      "doorstep_loitering": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "K-9": {
+    "SYNTHETIC": true,
+    "duration_s": 3600,
+    "lambda_pir_per_h": 12,
+    "lambda_rad_per_h": 8,
+    "pir_only_triggers": 15,
+    "fused_triggers": 3,
+    "fused_timestamps": [
+      600.8,
+      1800.8,
+      3000.8
+    ],
+    "true_events_injected": 3,
+    "true_events_caught": 3
+  },
+  "K-10": "NOT measured with synchronized clocks: edge payload timings_ms uses time.monotonic() (local edge only), and dashboard does NOT compute trigger-to-displayed delta."
+}

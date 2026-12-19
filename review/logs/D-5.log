@@ -1,0 +1,5 @@
+COMMAND: playwright D-5
+EXIT_CODE: 2
+TIMESTAMP: 2026-12-19T08:25:02Z
+============================================================
+BLOCKED: Playwright / Chromium not pre-installed in this environment

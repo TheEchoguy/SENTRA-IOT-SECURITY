@@ -1,0 +1,6 @@
+COMMAND: night + loitering multi-rule
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:27Z
+============================================================
+"doorstep_loitering (1.9s in zone); night_presence (>=2 consecutive frames)"
+category=doorstep_loitering

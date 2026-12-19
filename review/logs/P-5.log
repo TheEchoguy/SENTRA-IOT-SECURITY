@@ -1,0 +1,6 @@
+COMMAND: P-5
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:48Z
+============================================================
+ratios=[np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005), np.float64(0.0005)]
+mean=0.0005

@@ -1,0 +1,17 @@
+name: night_visitor
+description: PIR + Radar at 02:30 with person present -> expects night_presence
+baseline_cm: 120
+post_s: 1.5
+fake_time: "02:30"
+expected_category: night_presence
+steps:
+  - t: 0.0
+    pir: true
+    radar: false
+    door_open: false
+    distance_cm: 120
+  - t: 0.3
+    pir: true
+    radar: true
+    door_open: false
+    distance_cm: 120

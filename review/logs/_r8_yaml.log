@@ -1,0 +1,8 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m sentra.main --simulate --config C:\Users\SANTHO~1\AppData\Local\Temp\sentra_p8__7cmmsdn\bad_syntax.yaml --once
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:23:45Z
+============================================================
+
+--- STDERR ---
+C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe: Error while finding module specification for 'sentra.main' (ModuleNotFoundError: No module named 'sentra')
+

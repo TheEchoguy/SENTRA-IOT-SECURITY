@@ -1,0 +1,9 @@
+COMMAND: npx vitest run --coverage
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:59Z
+============================================================
+
+--- STDERR ---
+[31m[7m[31m MISSING DEPENDENCY [31m[27m Cannot find dependency '@vitest/coverage-v8'
+
+[39m

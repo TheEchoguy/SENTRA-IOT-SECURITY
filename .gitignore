@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+dashboard/dist/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+edge/venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Models & large media
+models/*.onnx
+edge/models/*.onnx
+bench/clips/
+bench/clips/*
+!bench/clips/.gitkeep
+*.mp4
+!samples/demo_delivery.mp4
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+
+# Office / editor lock files
+~$*

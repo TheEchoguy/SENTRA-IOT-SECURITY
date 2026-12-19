@@ -1,0 +1,5 @@
+COMMAND: two triggers 3s apart
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:25Z
+============================================================
+first=TriggerEvent(source='door', timestamp=0.0, detail={'door_open': True}), second=None

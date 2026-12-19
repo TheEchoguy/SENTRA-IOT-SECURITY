@@ -1,0 +1,12 @@
+COMMAND: constant-time compare & CSPRNG audit
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:54Z
+============================================================
+{
+  "py_compare_digest": true,
+  "py_os_urandom": true,
+  "js_timingSafeEqual": true,
+  "ts_getRandomValues": true,
+  "no_insecure_rng": true,
+  "bad_rng_files": []
+}

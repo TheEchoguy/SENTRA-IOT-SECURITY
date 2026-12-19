@@ -1,0 +1,5 @@
+COMMAND: git clone
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:24:43Z
+============================================================
+No .git repository present in workspace; simulated copy check performed in J-5/J-7.

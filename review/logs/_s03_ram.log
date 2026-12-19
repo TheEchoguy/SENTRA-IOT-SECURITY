@@ -1,0 +1,6 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -c import psutil; m=psutil.virtual_memory(); print(f'RAM total: {m.total/1024**3:.2f} GB, avail: {m.available/1024**3:.2f} GB')
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:20Z
+============================================================
+RAM total: 15.43 GB, avail: 3.56 GB
+

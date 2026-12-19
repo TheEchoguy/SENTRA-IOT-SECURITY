@@ -1,0 +1,52 @@
+COMMAND: node --test --experimental-test-coverage tests/
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:54Z
+============================================================
+✔ derived keys match test vectors (84.6903ms)
+✔ decrypts Python-generated envelope to exact plaintext (10.7259ms)
+✔ verifies Python-generated HMAC command signature (96.4708ms)
+✔ 1-bit flip in ct fails decryption (8.2156ms)
+✔ 1-bit flip in iv fails decryption (3.7724ms)
+✔ 1-bit flip in AAD field 'v' fails decryption (2.4272ms)
+✔ 1-bit flip in AAD field 'event_id' fails decryption (1.6916ms)
+✔ 1-bit flip in AAD field 'device_id' fails decryption (1.3428ms)
+✔ 1-bit flip in AAD field 'created_at' fails decryption (1.2106ms)
+✔ 1-bit flip in AAD field 'seq' fails decryption (1.0403ms)
+✔ blind-relay startup self-check rejects master and vault keys in env (1.8961ms)
+✔ auth failures return 401 for missing/bad JWT and device token (132.5556ms)
+✔ idempotent POST /api/events (201 then 200) and schema rejection (400) (27.6706ms)
+✔ anchor append, duplicate 200, conflict 409 creates alert (25.4794ms)
+✔ offline monitor marks device offline after timeout and creates alert (14.6457ms)
+✔ command relay over Socket.io forwards command to /device and command:ack to /dash (37.7337ms)
+✔ backend server exports blind-relay factory and self-check (1782.9209ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2536.6261
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------------------------
+ℹ src             |        |          |         | 
+ℹ  auth.js        |  89.87 |    96.43 |  100.00 | 66-73
+ℹ  crypto.js      |  92.06 |    58.82 |  100.00 | 28-29 52-53 100-101 116-117 122-123
+ℹ  db.js          |  99.16 |    70.83 |  100.00 | 16-17
+ℹ  monitor.js     | 100.00 |   100.00 |   75.00 | 
+ℹ  routes         |        |          |         | 
+ℹ   anchors.js    |  96.36 |    63.64 |  100.00 | 21-22
+ℹ   auth.js       |  93.33 |    40.00 |  100.00 | 23-24
+ℹ   commands.js   |  85.11 |    42.86 |  100.00 | 25-29 41-42
+ℹ   devices.js    |  94.87 |    40.00 |  100.00 | 14-15
+ℹ   events.js     | 100.00 |    77.78 |  100.00 | 
+ℹ  server.js      |  87.90 |    35.71 |   62.50 | 85-92 105 119-124
+ℹ  sockets.js     |  93.75 |    63.64 |  100.00 | 27-28 60-61 86-87
+ℹ  validators.js  | 100.00 |   100.00 |  100.00 | 
+ℹ ------------------------------------------------------------------------------------
+ℹ all files       |  94.31 |    63.16 |   94.37 | 
+ℹ ------------------------------------------------------------------------------------
+ℹ end of coverage report
+

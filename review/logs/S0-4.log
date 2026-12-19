@@ -1,0 +1,10 @@
+COMMAND: copy key configs/docs to review/evidence/
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:32Z
+============================================================
+README.md
+docs/STATUS.md
+.env.example
+edge/config.yaml
+docker-compose.yml
+Makefile

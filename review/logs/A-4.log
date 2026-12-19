@@ -1,0 +1,10 @@
+COMMAND: A-4
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:25:05Z
+============================================================
+1. main.py:216 sets RingBufferRecorder pre_s=1.0, while docs/README/deck claim 5s RAM pre-roll (default in buffer.py is 5.0).
+2. edge/sentra/fsm.py:249-260 encrypts encrypt_ms=0.0 and send_ms=0.0 into payload.timings_ms (exact values logged to stdout only).
+3. edge/sentra/vault.py:280 cleanup_old_clips() unlinks .enc files without updating events_log, breaking verify_chain() after retention runs.
+4. edge/sentra/transport.py:315-319 falls back to local vault.get_anchors() when relay is unreachable during VERIFY_CHAIN.
+5. backend/src/routes/auth.js POST /api/auth/login has no rate limiter (unlike POST /api/commands).
+6. edge/Dockerfile does not download/bundle ONNX models, while edge/models/*.onnx is gitignored.

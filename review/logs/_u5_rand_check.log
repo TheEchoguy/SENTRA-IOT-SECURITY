@@ -1,0 +1,6 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -c import importlib.util; print(bool(importlib.util.find_spec('pytest_randomly')))
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:56Z
+============================================================
+False
+

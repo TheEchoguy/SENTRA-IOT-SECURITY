@@ -1,0 +1,31 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_privacy.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:56Z
+============================================================
+..F.                                                                     [100%]
+================================== FAILURES ===================================
+___________________ test_low_confidence_withholds_snapshot ____________________
+
+    def test_low_confidence_withholds_snapshot() -> None:
+        frame, person_box = _make_synthetic_entryway_frame(640, 480)
+        ok, jpeg = cv2.imencode(".jpg", frame)
+        assert ok
+    
+        frames = [(1.0, jpeg.tobytes())]
+        dets = [
+            {
+                "ts": 1.0,
+                "detections": [{"cls": "person", "conf": 0.38, "bbox": person_box}],
+                "frame_size": (640, 480),
+            }
+        ]
+    
+        snap_bytes, meta = build_masked_snapshot(frames, dets, mode="person_box")
+>       assert snap_bytes is None
+E       AssertionError: assert b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xdb\x00C\x00\n\x07\x07\x08\x07\x06\n\x08\x0...14\xc8\n(\xa2\x80\n(\xa2\x80\n(\xa2\x80\n(\xa2\x80\nt\x7f\xeb\x17\xea(\xa2\x80-j_\xeb\x93\xfd\xda\xa7E\x14\x01\xff\xd9' is None
+
+edge\tests\test_privacy.py:120: AssertionError
+=========================== short test summary info ===========================
+FAILED edge/tests/test_privacy.py::test_low_confidence_withholds_snapshot - A...
+1 failed, 3 passed in 0.48s
+

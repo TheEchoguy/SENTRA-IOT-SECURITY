@@ -1,0 +1,5 @@
+COMMAND: X-16
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:56Z
+============================================================
+All queries in backend/src/db.js use better-sqlite3 prepared parameterized statements.

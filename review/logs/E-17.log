@@ -1,0 +1,5 @@
+COMMAND: config override night 12:00-14:00
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:49Z
+============================================================
+match=RuleMatch(category='night_presence', confidence=0.9, rule_detail='night_presence (>=2 consecutive frames)', matched_rules=['night_presence'])

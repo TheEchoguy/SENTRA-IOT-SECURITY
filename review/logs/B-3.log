@@ -1,0 +1,27 @@
+COMMAND: npm audit --omit=dev --json
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:37Z
+============================================================
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 118,
+      "dev": 30,
+      "optional": 0,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 147
+    }
+  }
+}
+

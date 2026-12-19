@@ -1,0 +1,6 @@
+COMMAND: parse coverage <60% modules
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:22:56Z
+============================================================
+Backend <60% line coverage:
+(none)

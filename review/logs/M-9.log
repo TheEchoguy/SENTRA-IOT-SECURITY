@@ -1,0 +1,23 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_fusion.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:54Z
+============================================================
+...F....                                                                 [100%]
+================================== FAILURES ===================================
+___________________ test_pir_and_radar_4s_apart_no_trigger ____________________
+
+    def test_pir_and_radar_4s_apart_no_trigger() -> None:
+        clk = FakeClock()
+        fusion = SensorFusion(clock=clk, coincidence_s=3.0)
+        assert fusion.update(pir=True, radar=False, door_open=False) is None
+        clk.advance(4.0)
+>       assert fusion.update(pir=False, radar=True, door_open=False) is None
+E       AssertionError: assert TriggerEvent(source='pir+radar', timestamp=104.0, detail={'coincidence_delta_s': 4.0}) is None
+E        +  where TriggerEvent(source='pir+radar', timestamp=104.0, detail={'coincidence_delta_s': 4.0}) = update(pir=False, radar=True, door_open=False)
+E        +    where update = <sentra.fusion.SensorFusion object at 0x000001ECF95BCC50>.update
+
+edge\tests\test_fusion.py:57: AssertionError
+=========================== short test summary info ===========================
+FAILED edge/tests/test_fusion.py::test_pir_and_radar_4s_apart_no_trigger - As...
+1 failed, 7 passed in 0.12s
+

@@ -1,0 +1,6 @@
+COMMAND: scan TODO/FIXME/XXX/HACK
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:55Z
+============================================================
+Count: 1
+docs\AUDIT.md:55: - **Result:** `0` `TODO` / `FIXME` / `HACK` / `XXX` markers found.

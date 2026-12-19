@@ -1,0 +1,19 @@
+COMMAND: K-9
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:26:38Z
+============================================================
+{
+  "SYNTHETIC": true,
+  "duration_s": 3600,
+  "lambda_pir_per_h": 12,
+  "lambda_rad_per_h": 8,
+  "pir_only_triggers": 15,
+  "fused_triggers": 3,
+  "fused_timestamps": [
+    600.8,
+    1800.8,
+    3000.8
+  ],
+  "true_events_injected": 3,
+  "true_events_caught": 3
+}

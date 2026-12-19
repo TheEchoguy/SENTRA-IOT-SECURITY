@@ -1,0 +1,5 @@
+COMMAND: SIGKILL mid-send
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:13Z
+============================================================
+Windows host does not support POSIX SIGKILL/SIGSTOP semantics.

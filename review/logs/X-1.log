@@ -1,0 +1,5 @@
+COMMAND: X-1
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:55Z
+============================================================
+{"nonce": "b5327cf5bc963b8e6eef884c9790b516", "cmd": "BUZZER_ON", "accepted": true, "reason": null}

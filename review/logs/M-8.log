@@ -1,0 +1,377 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_fusion.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:53Z
+============================================================
+FFFF...F                                                                 [100%]
+================================== FAILURES ===================================
+__________________________ test_pir_only_no_trigger ___________________________
+
+    def test_pir_only_no_trigger() -> None:
+        clk = FakeClock()
+        fusion = SensorFusion(clock=clk)
+>       assert fusion.update(pir=True, radar=False, door_open=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+edge\tests\test_fusion.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sentra.fusion.SensorFusion object at 0x000001EC605219A0>, pir = True
+radar = False, door_open = False, distance_cm = None
+
+    def update(
+        self,
+        *,
+        pir: bool,
+        radar: bool,
+        door_open: bool,
+        distance_cm: float | None = None,
+    ) -> TriggerEvent | None:
+        """Process one sensor snapshot and return a ``TriggerEvent`` if triggered."""
+        now = float(self._clock())
+    
+        pir_rise = pir and not self._prev_pir
+        radar_rise = radar and not self._prev_radar
+        door_rise = door_open and not self._prev_door_open
+    
+        self._prev_pir = pir
+        self._prev_radar = radar
+        self._prev_door_open = door_open
+    
+        # Record & debounce rising edges (always log raw PIR/radar edges for KPI analysis).
+        if pir_rise and self._debounced(self._last_pir_edge_ts, now):
+            self._last_pir_edge_ts = now
+            self._pending_pir_ts = now
+            self._append_edge_log("pir", now)
+    
+        if radar_rise and self._debounced(self._last_radar_edge_ts, now):
+            self._last_radar_edge_ts = now
+            self._pending_radar_ts = now
+            self._append_edge_log("radar", now)
+    
+        door_triggered = False
+        if door_rise and self._debounced(self._last_door_edge_ts, now):
+            self._last_door_edge_ts = now
+            door_triggered = True
+    
+        # Always collect startup ultrasonic baseline readings even during cooldown.
+        baseline_ready = False
+        if distance_cm is not None:
+            baseline_ready = self._update_ultrasonic_baseline(distance_cm)
+    
+        if self._in_cooldown(now):
+            # Drop stale pending edges accumulated during cooldown.
+            self._pending_pir_ts = None
+            self._pending_radar_ts = None
+            self._drop_since = None
+            return None
+    
+        # Trigger B: door reed switch opens (instant, bypasses fusion).
+        if door_triggered:
+            return self._emit("door", now, {"door_open": True})
+    
+        # Trigger A: PIR + radar rising within coincidence window.
+        if self._pending_pir_ts is not None or self._pending_radar_ts is not None:
+>           delta_s = abs(self._pending_pir_ts - self._pending_radar_ts)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+
+C:\Users\Santhoshkumar\AppData\Local\Temp\sentra_mut_hc_fwon0\edge\sentra\fusion.py:172: TypeError
+_________________________ test_radar_only_no_trigger __________________________
+
+    def test_radar_only_no_trigger() -> None:
+        clk = FakeClock()
+        fusion = SensorFusion(clock=clk)
+>       assert fusion.update(pir=False, radar=True, door_open=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+edge\tests\test_fusion.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sentra.fusion.SensorFusion object at 0x000001EC60523380>, pir = False
+radar = True, door_open = False, distance_cm = None
+
+    def update(
+        self,
+        *,
+        pir: bool,
+        radar: bool,
+        door_open: bool,
+        distance_cm: float | None = None,
+    ) -> TriggerEvent | None:
+        """Process one sensor snapshot and return a ``TriggerEvent`` if triggered."""
+        now = float(self._clock())
+    
+        pir_rise = pir and not self._prev_pir
+        radar_rise = radar and not self._prev_radar
+        door_rise = door_open and not self._prev_door_open
+    
+        self._prev_pir = pir
+        self._prev_radar = radar
+        self._prev_door_open = door_open
+    
+        # Record & debounce rising edges (always log raw PIR/radar edges for KPI analysis).
+        if pir_rise and self._debounced(self._last_pir_edge_ts, now):
+            self._last_pir_edge_ts = now
+            self._pending_pir_ts = now
+            self._append_edge_log("pir", now)
+    
+        if radar_rise and self._debounced(self._last_radar_edge_ts, now):
+            self._last_radar_edge_ts = now
+            self._pending_radar_ts = now
+            self._append_edge_log("radar", now)
+    
+        door_triggered = False
+        if door_rise and self._debounced(self._last_door_edge_ts, now):
+            self._last_door_edge_ts = now
+            door_triggered = True
+    
+        # Always collect startup ultrasonic baseline readings even during cooldown.
+        baseline_ready = False
+        if distance_cm is not None:
+            baseline_ready = self._update_ultrasonic_baseline(distance_cm)
+    
+        if self._in_cooldown(now):
+            # Drop stale pending edges accumulated during cooldown.
+            self._pending_pir_ts = None
+            self._pending_radar_ts = None
+            self._drop_since = None
+            return None
+    
+        # Trigger B: door reed switch opens (instant, bypasses fusion).
+        if door_triggered:
+            return self._emit("door", now, {"door_open": True})
+    
+        # Trigger A: PIR + radar rising within coincidence window.
+        if self._pending_pir_ts is not None or self._pending_radar_ts is not None:
+>           delta_s = abs(self._pending_pir_ts - self._pending_radar_ts)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'
+
+C:\Users\Santhoshkumar\AppData\Local\Temp\sentra_mut_hc_fwon0\edge\sentra\fusion.py:172: TypeError
+____________________ test_pir_and_radar_within_3s_triggers ____________________
+
+    def test_pir_and_radar_within_3s_triggers() -> None:
+        clk = FakeClock()
+        fusion = SensorFusion(clock=clk, coincidence_s=3.0)
+>       assert fusion.update(pir=True, radar=False, door_open=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+edge\tests\test_fusion.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sentra.fusion.SensorFusion object at 0x000001EC605220C0>, pir = True
+radar = False, door_open = False, distance_cm = None
+
+    def update(
+        self,
+        *,
+        pir: bool,
+        radar: bool,
+        door_open: bool,
+        distance_cm: float | None = None,
+    ) -> TriggerEvent | None:
+        """Process one sensor snapshot and return a ``TriggerEvent`` if triggered."""
+        now = float(self._clock())
+    
+        pir_rise = pir and not self._prev_pir
+        radar_rise = radar and not self._prev_radar
+        door_rise = door_open and not self._prev_door_open
+    
+        self._prev_pir = pir
+        self._prev_radar = radar
+        self._prev_door_open = door_open
+    
+        # Record & debounce rising edges (always log raw PIR/radar edges for KPI analysis).
+        if pir_rise and self._debounced(self._last_pir_edge_ts, now):
+            self._last_pir_edge_ts = now
+            self._pending_pir_ts = now
+            self._append_edge_log("pir", now)
+    
+        if radar_rise and self._debounced(self._last_radar_edge_ts, now):
+            self._last_radar_edge_ts = now
+            self._pending_radar_ts = now
+            self._append_edge_log("radar", now)
+    
+        door_triggered = False
+        if door_rise and self._debounced(self._last_door_edge_ts, now):
+            self._last_door_edge_ts = now
+            door_triggered = True
+    
+        # Always collect startup ultrasonic baseline readings even during cooldown.
+        baseline_ready = False
+        if distance_cm is not None:
+            baseline_ready = self._update_ultrasonic_baseline(distance_cm)
+    
+        if self._in_cooldown(now):
+            # Drop stale pending edges accumulated during cooldown.
+            self._pending_pir_ts = None
+            self._pending_radar_ts = None
+            self._drop_since = None
+            return None
+    
+        # Trigger B: door reed switch opens (instant, bypasses fusion).
+        if door_triggered:
+            return self._emit("door", now, {"door_open": True})
+    
+        # Trigger A: PIR + radar rising within coincidence window.
+        if self._pending_pir_ts is not None or self._pending_radar_ts is not None:
+>           delta_s = abs(self._pending_pir_ts - self._pending_radar_ts)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+
+C:\Users\Santhoshkumar\AppData\Local\Temp\sentra_mut_hc_fwon0\edge\sentra\fusion.py:172: TypeError
+___________________ test_pir_and_radar_4s_apart_no_trigger ____________________
+
+    def test_pir_and_radar_4s_apart_no_trigger() -> None:
+        clk = FakeClock()
+        fusion = SensorFusion(clock=clk, coincidence_s=3.0)
+>       assert fusion.update(pir=True, radar=False, door_open=False) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+edge\tests\test_fusion.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sentra.fusion.SensorFusion object at 0x000001EC60522ED0>, pir = True
+radar = False, door_open = False, distance_cm = None
+
+    def update(
+        self,
+        *,
+        pir: bool,
+        radar: bool,
+        door_open: bool,
+        distance_cm: float | None = None,
+    ) -> TriggerEvent | None:
+        """Process one sensor snapshot and return a ``TriggerEvent`` if triggered."""
+        now = float(self._clock())
+    
+        pir_rise = pir and not self._prev_pir
+        radar_rise = radar and not self._prev_radar
+        door_rise = door_open and not self._prev_door_open
+    
+        self._prev_pir = pir
+        self._prev_radar = radar
+        self._prev_door_open = door_open
+    
+        # Record & debounce rising edges (always log raw PIR/radar edges for KPI analysis).
+        if pir_rise and self._debounced(self._last_pir_edge_ts, now):
+            self._last_pir_edge_ts = now
+            self._pending_pir_ts = now
+            self._append_edge_log("pir", now)
+    
+        if radar_rise and self._debounced(self._last_radar_edge_ts, now):
+            self._last_radar_edge_ts = now
+            self._pending_radar_ts = now
+            self._append_edge_log("radar", now)
+    
+        door_triggered = False
+        if door_rise and self._debounced(self._last_door_edge_ts, now):
+            self._last_door_edge_ts = now
+            door_triggered = True
+    
+        # Always collect startup ultrasonic baseline readings even during cooldown.
+        baseline_ready = False
+        if distance_cm is not None:
+            baseline_ready = self._update_ultrasonic_baseline(distance_cm)
+    
+        if self._in_cooldown(now):
+            # Drop stale pending edges accumulated during cooldown.
+            self._pending_pir_ts = None
+            self._pending_radar_ts = None
+            self._drop_since = None
+            return None
+    
+        # Trigger B: door reed switch opens (instant, bypasses fusion).
+        if door_triggered:
+            return self._emit("door", now, {"door_open": True})
+    
+        # Trigger A: PIR + radar rising within coincidence window.
+        if self._pending_pir_ts is not None or self._pending_radar_ts is not None:
+>           delta_s = abs(self._pending_pir_ts - self._pending_radar_ts)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+
+C:\Users\Santhoshkumar\AppData\Local\Temp\sentra_mut_hc_fwon0\edge\sentra\fusion.py:172: TypeError
+_______________________ test_raw_jsonl_edge_log_written _______________________
+
+tmp_path = WindowsPath('C:/Users/Santhoshkumar/AppData/Local/Temp/pytest-of-Santhoshkumar/pytest-14/test_raw_jsonl_edge_log_writte0')
+
+    def test_raw_jsonl_edge_log_written(tmp_path: Path) -> None:
+        log_path = tmp_path / "edges.jsonl"
+        clk = FakeClock(start=50.0)
+        fusion = SensorFusion(clock=clk, edge_log_path=log_path, cooldown_s=10.0)
+    
+>       fusion.update(pir=True, radar=False, door_open=False)
+
+edge\tests\test_fusion.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sentra.fusion.SensorFusion object at 0x000001EC605238F0>, pir = True
+radar = False, door_open = False, distance_cm = None
+
+    def update(
+        self,
+        *,
+        pir: bool,
+        radar: bool,
+        door_open: bool,
+        distance_cm: float | None = None,
+    ) -> TriggerEvent | None:
+        """Process one sensor snapshot and return a ``TriggerEvent`` if triggered."""
+        now = float(self._clock())
+    
+        pir_rise = pir and not self._prev_pir
+        radar_rise = radar and not self._prev_radar
+        door_rise = door_open and not self._prev_door_open
+    
+        self._prev_pir = pir
+        self._prev_radar = radar
+        self._prev_door_open = door_open
+    
+        # Record & debounce rising edges (always log raw PIR/radar edges for KPI analysis).
+        if pir_rise and self._debounced(self._last_pir_edge_ts, now):
+            self._last_pir_edge_ts = now
+            self._pending_pir_ts = now
+            self._append_edge_log("pir", now)
+    
+        if radar_rise and self._debounced(self._last_radar_edge_ts, now):
+            self._last_radar_edge_ts = now
+            self._pending_radar_ts = now
+            self._append_edge_log("radar", now)
+    
+        door_triggered = False
+        if door_rise and self._debounced(self._last_door_edge_ts, now):
+            self._last_door_edge_ts = now
+            door_triggered = True
+    
+        # Always collect startup ultrasonic baseline readings even during cooldown.
+        baseline_ready = False
+        if distance_cm is not None:
+            baseline_ready = self._update_ultrasonic_baseline(distance_cm)
+    
+        if self._in_cooldown(now):
+            # Drop stale pending edges accumulated during cooldown.
+            self._pending_pir_ts = None
+            self._pending_radar_ts = None
+            self._drop_since = None
+            return None
+    
+        # Trigger B: door reed switch opens (instant, bypasses fusion).
+        if door_triggered:
+            return self._emit("door", now, {"door_open": True})
+    
+        # Trigger A: PIR + radar rising within coincidence window.
+        if self._pending_pir_ts is not None or self._pending_radar_ts is not None:
+>           delta_s = abs(self._pending_pir_ts - self._pending_radar_ts)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+
+C:\Users\Santhoshkumar\AppData\Local\Temp\sentra_mut_hc_fwon0\edge\sentra\fusion.py:172: TypeError
+=========================== short test summary info ===========================
+FAILED edge/tests/test_fusion.py::test_pir_only_no_trigger - TypeError: unsup...
+FAILED edge/tests/test_fusion.py::test_radar_only_no_trigger - TypeError: uns...
+FAILED edge/tests/test_fusion.py::test_pir_and_radar_within_3s_triggers - Typ...
+FAILED edge/tests/test_fusion.py::test_pir_and_radar_4s_apart_no_trigger - Ty...
+FAILED edge/tests/test_fusion.py::test_raw_jsonl_edge_log_written - TypeError...
+5 failed, 3 passed in 0.96s
+

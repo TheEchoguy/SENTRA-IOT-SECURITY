@@ -1,0 +1,5 @@
+COMMAND: X-23
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:57Z
+============================================================
+503 {"error":"device_offline","status":"device_offline"}

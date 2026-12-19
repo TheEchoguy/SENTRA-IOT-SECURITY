@@ -1,0 +1,59 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -m pytest edge/tests/test_transport.py -q
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:20:44Z
+============================================================
+..F                                                                      [100%]
+================================== FAILURES ===================================
+___________________ test_commands_rejected_all_five_reasons ___________________
+
+tmp_path = WindowsPath('C:/Users/Santhoshkumar/AppData/Local/Temp/pytest-of-Santhoshkumar/pytest-10/test_commands_rejected_all_fiv0')
+
+    def test_commands_rejected_all_five_reasons(tmp_path: Path) -> None:
+        enc_key, cmd_key = _make_keys()
+        now_ms = 1_700_000_000_000
+        mono = [100.0]
+    
+        transport = EdgeTransport(
+            backend_url="http://127.0.0.1:1",
+            device_id="sentra-edge-01",
+            device_token="tok",
+            enc_key=enc_key,
+            cmd_key=cmd_key,
+            outbox_db_path=tmp_path / "outbox.db",
+            time_ms_fn=lambda: now_ms,
+            mono_fn=lambda: mono[0],
+        )
+    
+        # 1. bad_sig
+        bad_sig = _signed_cmd(cmd_key, "LED_ON", ts=now_ms, nonce="1" * 32)
+        bad_sig["sig"] = "0" * 64
+        assert transport.handle_command(bad_sig) == {
+            "nonce": "1" * 32,
+            "cmd": "LED_ON",
+            "accepted": False,
+            "reason": "bad_sig",
+        }
+    
+        # 2. stale (> 30s)
+        stale = _signed_cmd(cmd_key, "LED_ON", ts=now_ms - 31_000, nonce="2" * 32)
+>       assert transport.handle_command(stale) == {
+            "nonce": "2" * 32,
+            "cmd": "LED_ON",
+            "accepted": False,
+            "reason": "stale",
+        }
+E       AssertionError: assert {'nonce': '22...reason': None} == {'nonce': '22...son': 'stale'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'reason': None} != {'reason': 'stale'}
+E         {'accepted': True} != {'accepted': False}
+E         Use -v to get more diff
+
+edge\tests\test_transport.py:259: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  sentra.transport:transport.py:278 {"event": "command_rejected", "nonce": "11111111111111111111111111111111", "cmd": "LED_ON", "accepted": false, "reason": "bad_sig"}
+=========================== short test summary info ===========================
+FAILED edge/tests/test_transport.py::test_commands_rejected_all_five_reasons
+1 failed, 2 passed in 3.40s
+

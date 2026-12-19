@@ -1,0 +1,30 @@
+COMMAND: X-3
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:55Z
+============================================================
+{
+  "+31s": {
+    "nonce": "88738bb11ab8d17c817cfb0491e815ff",
+    "cmd": "LED_ON",
+    "accepted": false,
+    "reason": "stale"
+  },
+  "-31s": {
+    "nonce": "526895ec0f99fc678c765a188b9f00bc",
+    "cmd": "LED_ON",
+    "accepted": false,
+    "reason": "stale"
+  },
+  "+29s": {
+    "nonce": "3e2bb123b9889c8b2272ac7783358b5f",
+    "cmd": "LED_ON",
+    "accepted": true,
+    "reason": null
+  },
+  "-29s": {
+    "nonce": "19dd8960dfdc7a0addc0b6a533b01bff",
+    "cmd": "LED_OFF",
+    "accepted": true,
+    "reason": null
+  }
+}

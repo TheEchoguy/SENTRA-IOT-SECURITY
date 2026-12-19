@@ -1,0 +1,17 @@
+COMMAND: J-2
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:24:43Z
+============================================================
+docker compose config rc=0
+edge/Dockerfile fetches ONNX models: False
+FROM python:3.11-slim
+
+WORKDIR /app/edge
+COPY edge/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY edge/ ./
+COPY contracts/ /app/contracts/
+
+CMD ["python", "-m", "sentra.main", "--simulate"]
+

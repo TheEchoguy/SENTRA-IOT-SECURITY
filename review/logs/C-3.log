@@ -1,0 +1,8 @@
+COMMAND: Dashboard signCommand -> Python verify_command
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:47Z
+============================================================
+sig=4fa1f9467c8fd432acddd1b97709eaaf057766dfc523c02aae94ccacef9dfa8a
+verify_command=True
+4fa1f9467c8fd432acddd1b97709eaaf057766dfc523c02aae94ccacef9dfa8a
+

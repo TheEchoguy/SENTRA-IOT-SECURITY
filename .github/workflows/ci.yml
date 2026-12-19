@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  edge-tests:
+    name: Edge (pytest, Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install edge dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/requirements.txt
+      - name: Run edge pytest
+        run: python -m pytest edge/tests -v
+
+  backend-tests:
+    name: Backend (node --test, Node 20)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci
+      - name: Run backend tests
+        run: npm test
+
+  dashboard-tests:
+    name: Dashboard (vitest + build, Node 20)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install dashboard dependencies
+        run: npm ci
+      - name: Run dashboard tests
+        run: npm test
+      - name: Typecheck & build dashboard
+        run: npm run build
+
+  contract-drift:
+    name: Contract Drift (Python / Node / TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify test_vectors.json reproducibility & Python crypto
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography pytest
+          python edge/tools/gen_test_vectors.py
+          git diff --exit-code contracts/test_vectors.json
+          python -m pytest edge/tests/test_crypto.py -v
+      - name: Verify Node backend crypto against shared vectors
+        working-directory: backend
+        run: node --test tests/crypto.test.js
+      - name: Verify TypeScript WebCrypto against shared vectors
+        working-directory: dashboard
+        run: |
+          npm ci
+          npx vitest run tests/crypto.test.ts

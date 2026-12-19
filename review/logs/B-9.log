@@ -1,0 +1,11 @@
+COMMAND: C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe -c import base64, os, tempfile, subprocess, pathlib; import sys; sys.path.insert(0,'edge'); from sentra.vault import EventVault; d = pathlib.Path(tempfile.mkdtemp(prefix='sentra_b9_')); v = EventVault(d/'vault.db', d/'clips', vault_key=base64.b64encode(os.urandom(32)).decode()); r = subprocess.run(['icacls', str(d)], capture_output=True, text=True); print(r.stdout); import shutil; shutil.rmtree(d, ignore_errors=True)
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:19:55Z
+============================================================
+C:\Users\SANTHO~1\AppData\Local\Temp\sentra_b9_y37pfmgv NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                                                        BUILTIN\Administrators:(OI)(CI)(F)
+                                                        OWNER RIGHTS:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+

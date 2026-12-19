@@ -1,0 +1,12 @@
+name: door_open
+description: MC-38 door reed switch opens with person present (instant bypass trigger)
+baseline_cm: 120
+post_s: 1.5
+fake_time: "23:15"
+expected_category: night_presence
+steps:
+  - t: 0.0
+    pir: false
+    radar: false
+    door_open: true
+    distance_cm: 120

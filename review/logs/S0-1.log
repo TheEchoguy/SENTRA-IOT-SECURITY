@@ -1,0 +1,5 @@
+COMMAND: check .git
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:19:17Z
+============================================================
+NO .git directory present in workspace; repository is not git-initialized.

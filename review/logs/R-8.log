@@ -1,0 +1,14 @@
+COMMAND: R-8
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:23:45Z
+============================================================
+missing_cfg(rc=1):
+
+--- STDERR ---
+C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe: Error while finding module specification for 'sentra.main' (ModuleNotFoundError: No module named 'sentra')
+
+invalid_yaml(rc=1):
+
+--- STDERR ---
+C:\Users\Santhoshkumar\SENTRA\edge\.venv\Scripts\python.exe: Error while finding module specification for 'sentra.main' (ModuleNotFoundError: No module named 'sentra')
+

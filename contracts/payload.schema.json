@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentra.local/contracts/payload.schema.json",
+  "title": "SENTRA Decrypted Event Payload",
+  "description": "Plaintext event payload encrypted on the edge node and decrypted only on the resident dashboard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "confidence",
+    "trigger_source",
+    "rule_detail",
+    "detections",
+    "masked",
+    "snapshot_jpeg_b64",
+    "snapshot_withheld",
+    "clip",
+    "chain",
+    "timings_ms"
+  ],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "package_delivery",
+        "night_presence",
+        "doorstep_loitering",
+        "chain_check",
+        "system"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "trigger_source": {
+      "type": "string",
+      "enum": ["pir+radar", "door", "ultrasonic"]
+    },
+    "rule_detail": {
+      "type": "string"
+    },
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "masked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "persons", "faces_found"],
+      "properties": {
+        "mode": { "type": "string" },
+        "persons": { "type": "integer", "minimum": 0 },
+        "faces_found": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "snapshot_jpeg_b64": {
+      "type": ["string", "null"]
+    },
+    "snapshot_withheld": {
+      "type": "boolean"
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "stored_bytes", "seconds", "raw_bytes_equiv"],
+      "properties": {
+        "sha256": { "type": "string" },
+        "stored_bytes": { "type": "integer", "minimum": 0 },
+        "seconds": { "type": "number", "minimum": 0 },
+        "raw_bytes_equiv": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "row_hash"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 0 },
+        "row_hash": { "type": "string" }
+      }
+    },
+    "timings_ms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freeze_to_infer",
+        "infer",
+        "mask",
+        "store",
+        "encrypt",
+        "send",
+        "processing_total",
+        "time_to_alert"
+      ],
+      "properties": {
+        "freeze_to_infer": { "type": "number", "minimum": 0 },
+        "infer": { "type": "number", "minimum": 0 },
+        "mask": { "type": "number", "minimum": 0 },
+        "store": { "type": "number", "minimum": 0 },
+        "encrypt": { "type": "number", "minimum": 0 },
+        "send": { "type": "number", "minimum": 0 },
+        "processing_total": { "type": "number", "minimum": 0 },
+        "time_to_alert": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

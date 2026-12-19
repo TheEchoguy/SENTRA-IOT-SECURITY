@@ -1,0 +1,25 @@
+COMMAND: K-4
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:26:36Z
+============================================================
+Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 170 Stepping 4, GenuineIntel | 18 cores | NOT Raspberry Pi
+{
+  "standby": {
+    "duration_s": 60.0,
+    "samples": 60,
+    "cpu_pct_mean": 10.62,
+    "cpu_pct_max": 436.8,
+    "rss_mb_mean": 128.44,
+    "rss_mb_max": 128.47
+  },
+  "always_on_5fps": {
+    "duration_s": 60.0,
+    "target_fps": 5.0,
+    "frames_inferred": 284,
+    "samples": 59,
+    "cpu_pct_mean": 1005.46,
+    "cpu_pct_max": 1120.3,
+    "rss_mb_mean": 154.72,
+    "rss_mb_max": 154.73
+  }
+}

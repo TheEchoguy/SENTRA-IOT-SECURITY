@@ -1,0 +1,7 @@
+COMMAND: 3x scenario=delivery fake_time=None
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:21:49Z
+============================================================
+run1: events=1 cats=['package_delivery'] tmp_mp4_left=0 state=IDLE
+run2: events=1 cats=['package_delivery'] tmp_mp4_left=0 state=IDLE
+run3: events=1 cats=['package_delivery'] tmp_mp4_left=0 state=IDLE

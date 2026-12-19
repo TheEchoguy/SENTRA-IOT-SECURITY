@@ -1,0 +1,57 @@
+COMMAND: A-3
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:25:05Z
+============================================================
+edge\sentra\buffer.py:150: "cpu_percent_mean": 0.0,
+edge\sentra\buffer.py:151: "cpu_percent_max": 0.0,
+edge\sentra\buffer.py:213: max_s: float = 60.0,
+edge\sentra\buffer.py:250: duration_s = max(0.0, all_frames[-1][0] - all_frames[0][0])
+edge\sentra\fsm.py:63: max_s: float = 60.0,
+edge\sentra\fsm.py:64: loiter_s: float = 20.0,
+edge\sentra\fsm.py:67: cooldown_s: float = 0.0,
+edge\sentra\fsm.py:145: duration_ms=(time.perf_counter() - cap_t0) * 1000.0,
+edge\sentra\fsm.py:239: # Build payload first with placeholder timings, then compute final timings before encrypt.
+edge\sentra\fsm.py:272: encrypt_ms=0.0,
+edge\sentra\fsm.py:273: send_ms=0.0,
+edge\sentra\fsm.py:328: time.sleep(self.cooldown_s)
+edge\sentra\fusion.py:45: cooldown_s: float = 10.0,
+edge\sentra\main.py:107: time.sleep(min(wait_s, 10.0))
+edge\sentra\main.py:184: if args.demo_person:
+edge\sentra\main.py:201: "bbox": [260.0, 140.0, 380.0, 420.0],
+edge\sentra\main.py:204: "infer_ms": 10.0,
+edge\sentra\main.py:218: recorder = RingBufferRecorder(camera, pre_s=1.0, fps=8.0, output_dir=data_dir / "tmp")
+edge\sentra\main.py:256: time.sleep(0.5)  # Allow initial ring-buffer pre-roll frames
+edge\sentra\main.py:269: time.sleep(0.1)
+edge\sentra\metrics.py:22: duration_ms: float = 0.0,
+edge\sentra\metrics.py:30: "duration_ms": round(max(0.0, float(duration_ms)), 3),
+edge\sentra\metrics.py:59: freeze_to_infer = max(0.0, (infer_start_mono - freeze_mono) * 1000.0)
+edge\sentra\metrics.py:60: processing_total = max(0.0, (done_mono - freeze_mono) * 1000.0)
+edge\sentra\metrics.py:61: time_to_alert = max(0.0, (done_mono - trigger_mono) * 1000.0)
+edge\sentra\metrics.py:65: "infer": round(max(0.0, float(infer_ms)), 3),
+edge\sentra\metrics.py:66: "mask": round(max(0.0, float(mask_ms)), 3),
+edge\sentra\metrics.py:67: "store": round(max(0.0, float(store_ms)), 3),
+edge\sentra\metrics.py:68: "encrypt": round(max(0.0, float(encrypt_ms)), 3),
+edge\sentra\metrics.py:69: "send": round(max(0.0, float(send_ms)), 3),
+edge\sentra\transport.py:159: heartbeat_interval_s: float = 10.0,
+edge\sentra\transport.py:249: "uptime_s": round(max(0.0, self._mono() - self._start_mono), 2),
+edge\sentra\transport.py:286: duration = BUZZER_DEFAULT_S if arg is None else max(0.0, min(BUZZER_MAX_S, float(arg)))
+edge\sentra\transport.py:338: "clip": {"sha256": "0" * 64, "stored_bytes": 0, "seconds": 0.0, "raw_bytes_equiv": 0},
+edge\sentra\transport.py:341: "freeze_to_infer": 0.0,
+edge\sentra\transport.py:342: "infer": 0.0,
+edge\sentra\transport.py:343: "mask": 0.0,
+edge\sentra\transport.py:344: "store": 0.0,
+edge\sentra\transport.py:345: "encrypt": 0.0,
+edge\sentra\transport.py:346: "send": 0.0,
+edge\sentra\transport.py:347: "processing_total": 0.0,
+edge\sentra\transport.py:348: "time_to_alert": 0.0,
+edge\sentra\hw\sim.py:30: distance_cm: float = 120.0,
+edge\sentra\hw\sim.py:37: distance_cm=max(0.0, float(distance_cm)),
+edge\sentra\hw\sim.py:70: self._state.distance_cm = max(0.0, float(distance_cm))
+edge\sentra\vision\detector.py:57: areas = np.maximum(0.0, x2 - x1) * np.maximum(0.0, y2 - y1)
+edge\sentra\vision\detector.py:73: inter_w = np.maximum(0.0, xx2 - xx1)
+edge\sentra\vision\detector.py:74: inter_h = np.maximum(0.0, yy2 - yy1)
+edge\sentra\vision\detector.py:77: iou = np.where(union > 0.0, inter / union, 0.0)
+edge\sentra\vision\detector.py:125: x1 = np.clip(x1, 0.0, float(orig_w))
+edge\sentra\vision\detector.py:126: y1 = np.clip(y1, 0.0, float(orig_h))
+edge\sentra\vision\detector.py:127: x2 = np.clip(x2, 0.0, float(orig_w))
+edge\sentra\vision\detector.py:128: y2 = np.clip(y2, 0.0, float(orig_h))

@@ -1,0 +1,5 @@
+COMMAND: cross-check payload timings_ms vs stdout logs
+EXIT_CODE: 1
+TIMESTAMP: 2026-12-19T08:24:36Z
+============================================================
+fsm.py writes encrypt_ms=0.0, send_ms=0.0 inside encrypted payload while stdout logs report real post-send timings (>10% mismatch on encrypt/send/processing_total/time_to_alert).

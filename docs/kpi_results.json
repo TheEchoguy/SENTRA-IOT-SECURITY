@@ -1,0 +1,194 @@
+{
+  "environment": {
+    "mode": "simulated_laptop",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "python_version": "3.12.10",
+    "onnx_input_size": 320,
+    "timestamp_utc": "2026-12-19T07:49:53Z"
+  },
+  "kpi1_latency_ms": {
+    "infer": {
+      "mean": 19.417,
+      "p50": 16.655,
+      "p95": 38.606,
+      "max": 44.277
+    },
+    "mask": {
+      "mean": 33.073,
+      "p50": 32.527,
+      "p95": 39.064,
+      "max": 45.934
+    },
+    "store": {
+      "mean": 11.492,
+      "p50": 9.027,
+      "p95": 18.63,
+      "max": 42.839
+    },
+    "encrypt": {
+      "mean": 0.231,
+      "p50": 0.222,
+      "p95": 0.272,
+      "max": 0.282
+    },
+    "send": {
+      "mean": 14.082,
+      "p50": 9.231,
+      "p95": 34.835,
+      "max": 36.153
+    },
+    "processing_total": {
+      "mean": 81.756,
+      "p50": 72.744,
+      "p95": 126.038,
+      "max": 126.705
+    },
+    "time_to_alert": {
+      "mean": 81.756,
+      "p50": 72.744,
+      "p95": 126.038,
+      "max": 126.705
+    }
+  },
+  "kpi2_privacy": {
+    "face_audit": {
+      "auditor_model": "UltraFace-RFB-320 (ONNX Runtime)",
+      "total_snapshots": 20,
+      "residual_faces_found": 0,
+      "ratio": "0/20",
+      "compliant": true
+    },
+    "low_confidence_withholding": {
+      "cases_tested": 10,
+      "withheld_correctly": 10,
+      "pct_withheld": 100.0
+    },
+    "relay_db_and_http_leaks": {
+      "jpeg_magic_leaks": 0,
+      "plaintext_category_leaks": 0
+    }
+  },
+  "kpi3_detection_rules": {
+    "dataset": "scripted_synthetic",
+    "total_cases": 60,
+    "per_category": {
+      "package_delivery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        }
+      },
+      "night_presence": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        }
+      },
+      "doorstep_loitering": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "bonus_kpi4_bandwidth": {
+    "mean_envelope_bytes": 12962.5,
+    "mean_envelope_kb": 12.66,
+    "raw_20s_clip_equiv_bytes": 147456000,
+    "raw_20s_clip_equiv_mb": 140.62,
+    "reduction_vs_raw_20s_pct": 99.9912,
+    "continuous_1080p_2mbps_20s_bytes": 5000000,
+    "continuous_1080p_2mbps_20s_mb": 4.77,
+    "reduction_vs_1080p_stream_pct": 99.7407,
+    "assumption": true,
+    "assumption_note": "1080p stream comparison assumes 2 Mbps constant bitrate over 20s."
+  },
+  "bonus_kpi5_idle_cost": {
+    "standby": {
+      "duration_s": 15.0,
+      "samples": 15,
+      "cpu_pct_mean": 2.92,
+      "cpu_pct_max": 7.8,
+      "rss_mb_mean": 97.79,
+      "rss_mb_max": 97.85
+    },
+    "always_on_5fps": {
+      "duration_s": 15.0,
+      "target_fps": 5.0,
+      "frames_inferred": 75,
+      "samples": 14,
+      "cpu_pct_mean": 1032.04,
+      "cpu_pct_max": 1084.4,
+      "rss_mb_mean": 126.42,
+      "rss_mb_max": 126.46
+    }
+  },
+  "bonus_kpi6_false_alarm_suppression": {
+    "single_sensor_noise_events": 100,
+    "false_triggers_emitted": 10,
+    "suppression_rate_pct": 90.0,
+    "fused_pir_plus_radar_triggered": true
+  },
+  "bonus_kpi7_tamper_verify_ms": {
+    "edit-row": {
+      "verdict": "BROKEN at seq 2",
+      "verify_ms": 1.98
+    },
+    "delete-last-rows": {
+      "verdict": "MISSING rows",
+      "verify_ms": 1.975
+    },
+    "edit-clip": {
+      "verdict": "BROKEN at seq 1",
+      "verify_ms": 1.244
+    },
+    "recompute-chain": {
+      "verdict": "ANCHOR MISMATCH at seq 1",
+      "verify_ms": 2.37
+    }
+  },
+  "bonus_kpi8_crypto_ms": {
+    "runs": 100,
+    "aes_gcm_encrypt_ms": {
+      "mean": 0.031,
+      "p50": 0.029,
+      "p95": 0.045,
+      "max": 0.081
+    },
+    "aes_gcm_decrypt_ms": {
+      "mean": 0.027,
+      "p50": 0.024,
+      "p95": 0.042,
+      "max": 0.123
+    },
+    "hmac_sign_ms": {
+      "mean": 0.007,
+      "p50": 0.005,
+      "p95": 0.009,
+      "max": 0.055
+    },
+    "hmac_verify_ms": {
+      "mean": 0.005,
+      "p50": 0.005,
+      "p95": 0.007,
+      "max": 0.021
+    }
+  }
+}

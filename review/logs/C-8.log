@@ -1,0 +1,5 @@
+COMMAND: 10,000 envelopes IV uniqueness
+EXIT_CODE: 0
+TIMESTAMP: 2026-12-19T08:20:50Z
+============================================================
+total=10000, unique=10000, collisions=0, bad_len=0
